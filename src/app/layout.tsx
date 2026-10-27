@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { REGION_KEY, SITE_NAME } from "../lib/site";
 import { RegionGate } from "../components/RegionGate";
@@ -15,7 +16,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0f2a47",
+  themeColor: "#ffffff",
 };
 
 export default function RootLayout({
@@ -30,12 +31,13 @@ export default function RootLayout({
         <link rel="stylesheet" href="/styles/ngpeptide.css?v=4" />
         <link rel="stylesheet" href="/styles/dispatch-whatsapp.css?v=2" />
         <link rel="stylesheet" href="/styles/pdp-drs.css?v=6" />
-        <link rel="stylesheet" href="/styles/web-match.css?v=63" />
-        <link rel="stylesheet" href="/styles/region.css?v=9" />
+        <link rel="stylesheet" href="/styles/web-match.css?v=66" />
+        <link rel="stylesheet" href="/styles/region.css?v=10" />
       </head>
       <body>
         {children}
         <RegionGate />
+        <Analytics />
       </body>
     </html>
   );

@@ -123,6 +123,7 @@ export function RegionGate() {
         preload="none"
         aria-hidden="true"
         tabIndex={-1}
+        suppressHydrationWarning
       />
       <video
         ref={desktopVideoRef}
@@ -133,6 +134,7 @@ export function RegionGate() {
         preload="none"
         aria-hidden="true"
         tabIndex={-1}
+        suppressHydrationWarning
       />
       <div className="drs-region-gate__shade" aria-hidden="true" />
 

@@ -341,22 +341,22 @@ html:not([data-region]) .drs-region-gate__panel > *,
   align-items: center;
   justify-content: center;
   gap: 6px;
-  height: 32px;
+  height: 36px;
   min-width: 38px;
-  padding: 0 9px;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  border-radius: 999px;
-  color: #fff;
-  background: rgba(255, 255, 255, 0.08);
+  padding: 0 10px;
+  border: 1px solid rgba(15, 42, 71, 0.1);
+  border-radius: 12px;
+  color: var(--drs-pen-deep, #0f2a47);
+  background: rgba(15, 42, 71, 0.04);
   font: 700 12px/1 var(--font-ng-body, Manrope, system-ui, sans-serif);
-  letter-spacing: 0.06em;
+  letter-spacing: 0.04em;
   cursor: pointer;
   transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
 .drs-region-pill:hover {
-  background: rgba(255, 255, 255, 0.16);
-  border-color: rgba(255, 255, 255, 0.36);
+  background: rgba(15, 42, 71, 0.08);
+  border-color: rgba(15, 42, 71, 0.18);
 }
 
 .drs-region-pill:focus-visible {

@@ -590,6 +590,16 @@ function wireDrawers(root: ParentNode) {
     });
   }
 
+  if (navDialog && !navDialog.dataset.ngNavLinksWired) {
+    navDialog.dataset.ngNavLinksWired = "1";
+    navDialog.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        closeDialog(navDialog);
+        menuBtn?.setAttribute("aria-expanded", "false");
+      });
+    });
+  }
+
   root
     .querySelectorAll<HTMLElement>(
       "a[data-header-tool='cart'], button.floating-cart-button-module__rBd9Va__button, [class*='floating-cart']",
