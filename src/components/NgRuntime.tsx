@@ -1252,24 +1252,11 @@ export function NgRuntime({ children }: { children: React.ReactNode }) {
     if (!root) return;
     syncCartBadges(root);
     applyRegionPrices(root);
-    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
-    // Client navigations keep the previous scroll Y; reset so Shop/category
-    // landings open at the top instead of near the footer.
-    window.scrollTo(0, 0);
-    document.documentElement.scrollTop = 0;
-    document.body.scrollTop = 0;
   }, [pathname]);
 
   useEffect(() => {
     const root = document.querySelector(".nextgen-root");
     if (!root) return;
-
-    window.scrollTo(0, 0);
-    document.documentElement.scrollTop = 0;
-    document.body.scrollTop = 0;
-    const topAfterPaint = window.setTimeout(() => {
-      window.scrollTo(0, 0);
-    }, 0);
 
     activateMotions(root);
     const unwireHeroVideos = wireHeroVideos(root);
@@ -1326,15 +1313,14 @@ export function NgRuntime({ children }: { children: React.ReactNode }) {
       // let search panel handler manage its links
       if (anchor.hasAttribute("data-ng-search-link")) return;
       event.preventDefault();
-      // Drop orphan hashes (e.g. #catalogue) so the next page opens at the top.
+      // Drop orphan hashes (e.g. #catalogue). Let Next scroll the destination
+      // page — do not scroll the current page on click (that jump feels wrong).
       const path = href.split("#")[0] || href;
       router.push(path);
-      window.scrollTo(0, 0);
     };
     document.addEventListener("click", onClick);
 
     return () => {
-      window.clearTimeout(topAfterPaint);
       unwireHeroVideos();
       window.removeEventListener("drspeptide-cart", onCart);
       window.removeEventListener(REGION_EVENT, onRegion);

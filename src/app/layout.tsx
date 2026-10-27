@@ -31,7 +31,7 @@ export default function RootLayout({
         <link rel="stylesheet" href="/styles/ngpeptide.css?v=4" />
         <link rel="stylesheet" href="/styles/dispatch-whatsapp.css?v=2" />
         <link rel="stylesheet" href="/styles/pdp-drs.css?v=6" />
-        <link rel="stylesheet" href="/styles/web-match.css?v=66" />
+        <link rel="stylesheet" href="/styles/web-match.css?v=67" />
         <link rel="stylesheet" href="/styles/region.css?v=10" />
       </head>
       <body>
