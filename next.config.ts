@@ -1,16 +1,17 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
-  turbopack: {
-    rules: {
-      "*.css": {
-        loaders: ["@tailwindcss/turbopack"],
-        as: "*.css",
+  images: {
+    unoptimized: true,
+  },
+  async headers() {
+    return [
+      {
+        // Only versioned media (name-vN.ext): bump the version when the file changes.
+        source: "/media/:file(.*-v\\d+\\..*)",
+        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
       },
-    },
+    ];
   },
 };
 

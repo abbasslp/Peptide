@@ -1,36 +1,30 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Dr Peptide (ngpeptide-next)
 
-## Getting Started
+Next.js storefront for **Dr Peptide** — peptides in Canada, priced in CAD, checkout on WhatsApp.
 
-First, run the development server:
+## Run
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+# http://localhost:3000 (or the port Next prints)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Brand & checkout
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- Site config: `src/lib/site.ts` (WhatsApp number, CAD formatting, contacts)
+- Basket lives in `localStorage` (`ngpeptide-cart-v1`)
+- Mini-cart drawer and `/cart` both offer **Checkout on WhatsApp**
+- Catalogue HTML was rebranded from a visual reference; re-run carefully:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+python3 scripts/rebrand-drpeptide.py   # converts USD→CAD again if re-run on fresh mirror only
+```
 
-## Learn More
+Do **not** re-run the rebrand script on already-converted content (prices would be multiplied twice).
 
-To learn more about Next.js, take a look at the following resources:
+## Notes
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Certificate PDF links open the original host when local files are missing
+- Product vial images under `/assets/nextgen/` are reference art; replace with Dr Peptide photography when ready
+- Layout/CSS still follows the mirrored visual system — treat as temporary scaffolding, not a publishable clone of another brand’s IP
