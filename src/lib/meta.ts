@@ -1,4 +1,6 @@
-export const META_PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID ?? "";
+/** Public browser Pixel ID — safe to ship in client bundles. */
+export const META_PIXEL_ID =
+  process.env.NEXT_PUBLIC_META_PIXEL_ID || "2321049428733386";
 
 type FbqArgs = [string, string?, Record<string, unknown>?];
 
