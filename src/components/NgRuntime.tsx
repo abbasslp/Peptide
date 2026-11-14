@@ -18,6 +18,7 @@ import {
   orderTotal,
   whatsappUrl,
 } from "../lib/site";
+import { trackAddToCart, trackInitiateCheckout } from "../lib/meta";
 
 const CART_KEY = "drspeptide-cart-v1";
 
@@ -546,6 +547,13 @@ function addProductToCart(
       image: product.image,
     });
   writeCart(cart);
+  const region = currentRegion();
+  trackAddToCart({
+    content_name: product.name,
+    content_ids: [product.slug],
+    value: localPrice(price, region) * qty,
+    currency: REGIONS[region].currency,
+  });
   const err = card?.querySelector<HTMLElement>(".drs-web-card__error");
   if (err) err.hidden = true;
   return cart;
@@ -635,6 +643,12 @@ function wireDrawers(root: ParentNode) {
         openDialog(cartDialog);
         return;
       }
+      const region = currentRegion();
+      trackInitiateCheckout({
+        value: orderTotal(items, region),
+        currency: REGIONS[region].currency,
+        num_items: items.reduce((n, i) => n + i.qty, 0),
+      });
       const message = buildWhatsAppMessage(items);
       const url = whatsappUrl(message);
       if (url.length > WHATSAPP_MAX_URL_LENGTH) {
@@ -898,6 +912,13 @@ function wireProductPurchase(root: ParentNode) {
       if (existing) existing.qty += qty;
       else cart.push({ slug: product.slug, name: product.name, strength: offer.name, price: offer.price, qty, image: product.image });
       writeCart(cart);
+      const region = currentRegion();
+      trackAddToCart({
+        content_name: product.name,
+        content_ids: [product.slug],
+        value: localPrice(offer.price, region) * qty,
+        currency: REGIONS[region].currency,
+      });
       openDialog(
         root.querySelector<HTMLDialogElement>("dialog.mini-cart-module__4Rmnma__panel, dialog[aria-label*='basket' i]"),
       );
@@ -906,6 +927,12 @@ function wireProductPurchase(root: ParentNode) {
     addBtn?.addEventListener("click", add);
     sticky?.querySelector<HTMLButtonElement>("[data-drs-add-proxy]")?.addEventListener("click", add);
     orderBtn?.addEventListener("click", () => {
+      const region = currentRegion();
+      trackInitiateCheckout({
+        value: localPrice(offer.price, region) * qty,
+        currency: REGIONS[region].currency,
+        num_items: qty,
+      });
       const message = buildWhatsAppMessage([
         { slug: product.slug, name: product.name, strength: offer.name, price: offer.price, qty },
       ]);

@@ -3,6 +3,7 @@ import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { REGION_KEY, SITE_NAME } from "../lib/site";
 import { RegionGate } from "../components/RegionGate";
+import { MetaPixel } from "../components/MetaPixel";
 
 const REGION_BOOT_SCRIPT = `try{var r=localStorage.getItem(${JSON.stringify(REGION_KEY)});if(r==="CA"||r==="ZA")document.documentElement.dataset.region=r}catch(e){}`;
 
@@ -37,6 +38,7 @@ export default function RootLayout({
       <body>
         {children}
         <RegionGate />
+        <MetaPixel />
         <Analytics />
       </body>
     </html>
