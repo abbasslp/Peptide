@@ -5,15 +5,16 @@ export const WHATSAPP_NUMBER = "14162789419";
 export const WHATSAPP_DISPLAY = "+1 (416) 278 9419";
 export const WHATSAPP_MAX_URL_LENGTH = 2000;
 
-export const CONTACT_EMAIL = "hello@drpep.fit";
-export const SUPPORT_HOURS = "Mon–Sat, 9:00 – 18:00 EST";
+export const CONTACT_EMAIL = "dr.peptidecanada@gmail.com";
+export const SUPPORT_HOURS = "24/7";
 
 /** Approximate USD→CAD conversion used when porting mirrored catalogue prices. */
 export const USD_TO_CAD = 1.38;
 
+export const INSTAGRAM_HANDLE = "drspeptide";
+export const INSTAGRAM_URL = "https://www.instagram.com/drspeptide/";
 export const INSTAGRAM_ACCOUNTS = [
-  { handle: "drspep", url: "https://www.instagram.com/drspep/" },
-  { handle: "drspeptide", url: "https://www.instagram.com/drspeptide/" },
+  { handle: INSTAGRAM_HANDLE, url: INSTAGRAM_URL },
 ] as const;
 
 export function formatCad(amount: number) {
