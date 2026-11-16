@@ -4,16 +4,16 @@
     "name": "Retatrutide",
     "title": "Retatrutide",
     "image": "/assets/products/kit/kit-closed-600.webp",
-    "price": 340.0,
+    "price": 272.0,
     "href": "/product/retatrutide",
     "offers": [
       {
         "name": "30MG",
-        "price": 340.0
+        "price": 272.0
       },
       {
         "name": "40MG",
-        "price": 390.0
+        "price": 312.0
       }
     ],
     "labelImage": "/assets/products/retatrutide.webp"
@@ -23,12 +23,12 @@
     "name": "AOD 9604",
     "title": "AOD 9604",
     "image": "/assets/products/kit/kit-closed-600.webp",
-    "price": 320.0,
+    "price": 256.0,
     "href": "/product/aod-9604",
     "offers": [
       {
         "name": "20MG",
-        "price": 320.0
+        "price": 256.0
       }
     ],
     "labelImage": "/assets/products/aod-9604.webp"
@@ -38,12 +38,12 @@
     "name": "Tesamorelin",
     "title": "Tesamorelin",
     "image": "/assets/products/kit/kit-closed-600.webp",
-    "price": 320.0,
+    "price": 256.0,
     "href": "/product/tesamorelin",
     "offers": [
       {
         "name": "20MG",
-        "price": 320.0
+        "price": 256.0
       }
     ],
     "labelImage": "/assets/products/tesamorelin.webp"
@@ -53,12 +53,12 @@
     "name": "MOTS-C",
     "title": "MOTS-C",
     "image": "/assets/products/kit/kit-closed-600.webp",
-    "price": 290.0,
+    "price": 232.0,
     "href": "/product/mots-c",
     "offers": [
       {
         "name": "30MG",
-        "price": 290.0
+        "price": 232.0
       }
     ]
   },
@@ -67,12 +67,12 @@
     "name": "NAD+",
     "title": "NAD+",
     "image": "/assets/products/kit/kit-closed-600.webp",
-    "price": 310.0,
+    "price": 248.0,
     "href": "/product/nad-plus",
     "offers": [
       {
         "name": "1000MG",
-        "price": 310.0
+        "price": 248.0
       }
     ]
   },
@@ -81,12 +81,12 @@
     "name": "CJC (DAC) + Ipamorelin",
     "title": "CJC (DAC) + Ipamorelin",
     "image": "/assets/products/kit/kit-closed-600.webp",
-    "price": 310.0,
+    "price": 248.0,
     "href": "/product/cjc-ipamorelin",
     "offers": [
       {
         "name": "CJC 10MG + IPA 10MG",
-        "price": 310.0
+        "price": 248.0
       }
     ],
     "labelImage": "/assets/products/cjc-ipamorelin.webp"
@@ -96,12 +96,12 @@
     "name": "GLOW",
     "title": "GLOW",
     "image": "/assets/products/kit/kit-closed-600.webp",
-    "price": 310.0,
+    "price": 248.0,
     "href": "/product/glow",
     "offers": [
       {
         "name": "BPC 10 + GHK 50 + TB 10",
-        "price": 310.0
+        "price": 248.0
       }
     ],
     "labelImage": "/assets/products/glow.webp"
@@ -111,12 +111,12 @@
     "name": "GHK-Cu",
     "title": "GHK-Cu",
     "image": "/assets/products/kit/kit-closed-600.webp",
-    "price": 280.0,
+    "price": 224.0,
     "href": "/product/ghk-cu",
     "offers": [
       {
         "name": "100MG",
-        "price": 280.0
+        "price": 224.0
       }
     ],
     "labelImage": "/assets/products/ghk-cu.webp"
