@@ -16,6 +16,7 @@ import {
   orderTotal,
   whatsappUrl,
 } from "../../lib/site";
+import { notifyCheckout, notifyVisit } from "../../lib/notify";
 import catalog from "../../data/catalog.json";
 
 type CartItem = {
@@ -51,6 +52,7 @@ export default function CartPage() {
   const [region, setRegion] = useState<Region>("CA");
 
   useEffect(() => {
+    notifyVisit();
     const sync = () => setItems(readCart());
     const syncRegion = () => setRegion(currentRegion());
     sync();
@@ -64,6 +66,10 @@ export default function CartPage() {
       window.removeEventListener(REGION_EVENT, syncRegion);
     };
   }, []);
+
+  const startCheckout = () => {
+    notifyCheckout(items);
+  };
 
   const total = useMemo(() => orderTotal(items, region), [items, region]);
   const count = useMemo(() => items.reduce((n, i) => n + i.qty, 0), [items]);
@@ -210,7 +216,10 @@ export default function CartPage() {
                 <button
                   type="button"
                   className="rounded-full bg-[#0b2a3d] px-5 py-3 font-bold text-white"
-                  onClick={copyMessage}
+                  onClick={() => {
+                    startCheckout();
+                    void copyMessage();
+                  }}
                 >
                   Copy order message
                 </button>
@@ -219,6 +228,7 @@ export default function CartPage() {
                   target="_blank"
                   rel="noreferrer"
                   className="rounded-full border border-current px-5 py-3 text-center font-bold no-underline"
+                  onClick={startCheckout}
                 >
                   Open WhatsApp
                 </a>
@@ -230,6 +240,7 @@ export default function CartPage() {
                 rel="noreferrer"
                 data-testid="checkout-whatsapp"
                 className="mt-4 inline-flex w-full items-center justify-center rounded-full bg-[#0b2a3d] px-5 py-3 font-bold text-white no-underline"
+                onClick={startCheckout}
               >
                 Checkout on WhatsApp
               </a>

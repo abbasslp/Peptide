@@ -19,6 +19,12 @@ import {
   whatsappUrl,
 } from "../lib/site";
 import { trackAddToCart, trackInitiateCheckout } from "../lib/meta";
+import {
+  notifyAddToCart,
+  notifyCheckout,
+  notifyViewProduct,
+  notifyVisit,
+} from "../lib/notify";
 
 const CART_KEY = "drspeptide-cart-v1";
 
@@ -347,8 +353,24 @@ function renderMiniCart(root: ParentNode) {
   });
   list.querySelectorAll<HTMLButtonElement>("[data-ng-copy-order]").forEach((btn) => {
     btn.addEventListener("click", async () => {
+      notifyCheckout(items);
       await navigator.clipboard.writeText(message);
       alert("Order message copied. Paste it into WhatsApp.");
+    });
+  });
+  list.querySelectorAll<HTMLAnchorElement>('[data-testid="checkout-whatsapp"]').forEach((link) => {
+    if (link.dataset.ngNotifyWired) return;
+    link.dataset.ngNotifyWired = "1";
+    link.addEventListener("click", () => {
+      notifyCheckout(items);
+    });
+  });
+  // "Open WhatsApp" fallback after copy — still a checkout intent
+  list.querySelectorAll<HTMLAnchorElement>('a[href^="https://wa.me/"]').forEach((link) => {
+    if (link.dataset.testid === "checkout-whatsapp" || link.dataset.ngNotifyWired) return;
+    link.dataset.ngNotifyWired = "1";
+    link.addEventListener("click", () => {
+      notifyCheckout(items);
     });
   });
 }
@@ -554,6 +576,13 @@ function addProductToCart(
     value: localPrice(price, region) * qty,
     currency: REGIONS[region].currency,
   });
+  notifyAddToCart({
+    slug: product.slug,
+    name: product.name,
+    strength,
+    qty,
+    price,
+  });
   const err = card?.querySelector<HTMLElement>(".drs-web-card__error");
   if (err) err.hidden = true;
   return cart;
@@ -649,6 +678,7 @@ function wireDrawers(root: ParentNode) {
         currency: REGIONS[region].currency,
         num_items: items.reduce((n, i) => n + i.qty, 0),
       });
+      notifyCheckout(items);
       const message = buildWhatsAppMessage(items);
       const url = whatsappUrl(message);
       if (url.length > WHATSAPP_MAX_URL_LENGTH) {
@@ -919,6 +949,13 @@ function wireProductPurchase(root: ParentNode) {
         value: localPrice(offer.price, region) * qty,
         currency: REGIONS[region].currency,
       });
+      notifyAddToCart({
+        slug: product.slug,
+        name: product.name,
+        strength: offer.name,
+        qty,
+        price: offer.price,
+      });
       openDialog(
         root.querySelector<HTMLDialogElement>("dialog.mini-cart-module__4Rmnma__panel, dialog[aria-label*='basket' i]"),
       );
@@ -933,9 +970,15 @@ function wireProductPurchase(root: ParentNode) {
         currency: REGIONS[region].currency,
         num_items: qty,
       });
-      const message = buildWhatsAppMessage([
-        { slug: product.slug, name: product.name, strength: offer.name, price: offer.price, qty },
-      ]);
+      const checkoutItem = {
+        slug: product.slug,
+        name: product.name,
+        strength: offer.name,
+        price: offer.price,
+        qty,
+      };
+      notifyCheckout([checkoutItem]);
+      const message = buildWhatsAppMessage([checkoutItem]);
       window.open(whatsappUrl(message), "_blank", "noopener,noreferrer");
     });
 
@@ -1282,6 +1325,17 @@ export function NgRuntime({ children }: { children: React.ReactNode }) {
   }, [pathname]);
 
   useEffect(() => {
+    notifyVisit();
+    const product = productFromPath(pathname);
+    if (product) {
+      notifyViewProduct({
+        slug: product.slug,
+        name: product.name,
+        strength: product.offers[0]?.name,
+        price: product.offers[0]?.price ?? product.price ?? undefined,
+      });
+    }
+
     const root = document.querySelector(".nextgen-root");
     if (!root) return;
 
