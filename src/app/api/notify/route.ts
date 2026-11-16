@@ -162,23 +162,48 @@ function sourceFromHost(host: string) {
   return host;
 }
 
+function cleanPagePath(path?: string) {
+  if (!path) return "";
+  try {
+    const raw = path.startsWith("http") ? path : `https://x.local${path.startsWith("/") ? "" : "/"}${path}`;
+    const u = new URL(raw);
+    const page = u.pathname || "/";
+    if (page === "/") return "Home";
+    return page;
+  } catch {
+    return path.split("?")[0] || path;
+  }
+}
+
 /** Human-readable traffic source, e.g. "Instagram ad", "Google search". */
 function sourceLabel(body: NotifyPayload) {
   const utm = body.utm || {};
   const source = (utm.utm_source || "").toLowerCase();
   const medium = (utm.utm_medium || "").toLowerCase();
+  const content = (utm.utm_content || "").toLowerCase();
   const campaign = utm.utm_campaign ? titleCase(utm.utm_campaign) : "";
   const pretty = source ? prettySourceName(source) : "";
+
+  // Instagram/Facebook bio links often include fbclid; prefer bio over "Ads".
+  if (
+    (pretty === "Instagram" || source === "ig" || source.includes("instagram")) &&
+    (content.includes("link_in_bio") ||
+      content.includes("bio") ||
+      medium.includes("bio") ||
+      medium === "social")
+  ) {
+    return "Instagram (profile / bio)";
+  }
 
   const isPaid =
     medium.includes("cpc") ||
     medium.includes("ppc") ||
     medium.includes("paid") ||
     medium.includes("ads") ||
-    medium.includes("ad") ||
+    medium === "ad" ||
     medium.includes("paidsocial") ||
     Boolean(utm.gclid) ||
-    Boolean(utm.fbclid);
+    (Boolean(utm.fbclid) && !medium.includes("social") && !content.includes("bio"));
 
   if (utm.gclid || (pretty === "Google" && isPaid)) {
     return campaign ? `Google Ads · ${campaign}` : "Google Ads";
@@ -268,7 +293,7 @@ function formatMessage(
   lines.push(`🔗 Source: ${escapeHtml(sourceLabel(body))}`);
 
   if (body.path && event === "visit") {
-    lines.push(`📄 Page: ${escapeHtml(body.path)}`);
+    lines.push(`📄 Page: ${escapeHtml(cleanPagePath(body.path))}`);
   }
 
   if (body.product) {
