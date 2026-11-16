@@ -6,6 +6,7 @@ import {
   type NotifyEvent,
   type NotifyPayload,
 } from "../../../lib/notify-types";
+import { recordOpsEvent, touchVisitor } from "../../../lib/ops-store";
 
 export const runtime = "nodejs";
 
@@ -260,6 +261,8 @@ function formatMessage(
     device: string;
     os: string;
     browser: string;
+    returning?: boolean;
+    visitCount?: number;
   },
 ) {
   const now = new Date();
@@ -281,13 +284,22 @@ function formatMessage(
       : body.region || "";
   const device = [meta.device, meta.os, meta.browser].filter(Boolean).join(" · ");
 
+  const title =
+    event === "visit" && meta.returning
+      ? "🔁 Returning visit"
+      : EVENT_LABEL[event];
+
   const lines: string[] = [
-    `<b>${EVENT_LABEL[event]}</b>`,
+    `<b>${title}</b>`,
     "",
     `🕐 ${escapeHtml(time)} EST`,
     `📍 ${escapeHtml(place)}`,
     `📱 ${escapeHtml(device)}`,
   ];
+
+  if (event === "visit" && meta.returning && meta.visitCount) {
+    lines.push(`♻️ Seen before · visit #${meta.visitCount}`);
+  }
 
   if (shop) lines.push(`🌍 Shipping: ${escapeHtml(shop)}`);
   lines.push(`🔗 Source: ${escapeHtml(sourceLabel(body))}`);
@@ -436,6 +448,28 @@ export async function POST(req: NextRequest) {
     "";
   const regionName = decodeHeader(req.headers.get("x-vercel-ip-country-region"));
   const city = decodeHeader(req.headers.get("x-vercel-ip-city"));
+  const source = sourceLabel(body);
+
+  let returning = false;
+  let visitCount = 1;
+  if (body.event === "visit") {
+    const touch = await touchVisitor(ip, body.sessionId);
+    if (touch) {
+      returning = touch.returning;
+      visitCount = touch.visitCount;
+    }
+  }
+
+  await recordOpsEvent({
+    event: body.event,
+    ip,
+    country,
+    city,
+    sessionId: body.sessionId,
+    shopRegion: body.region,
+    source,
+    isReturning: body.event === "visit" ? returning : false,
+  });
 
   const text = formatMessage(body.event, body, {
     ip,
@@ -444,6 +478,8 @@ export async function POST(req: NextRequest) {
     city,
     ua,
     ...parsed,
+    returning,
+    visitCount,
   });
 
   const result = await sendTelegramMessage(text);
@@ -454,5 +490,5 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  return NextResponse.json({ ok: true });
+  return NextResponse.json({ ok: true, returning });
 }
