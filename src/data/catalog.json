@@ -9,18 +9,18 @@
     "offers": [
       {
         "name": "30MG",
-        "price": 272.0,
+        "price": 270.0,
         "currency": "CAD",
         "url": "/product/retatrutide?size=30MG"
       },
       {
         "name": "40MG",
-        "price": 312.0,
+        "price": 310.0,
         "currency": "CAD",
         "url": "/product/retatrutide?size=40MG"
       }
     ],
-    "price": 272.0,
+    "price": 270.0,
     "group": "Single compounds",
     "labelImage": "/assets/products/retatrutide.webp"
   },
@@ -34,12 +34,12 @@
     "offers": [
       {
         "name": "20MG",
-        "price": 256.0,
+        "price": 260.0,
         "currency": "CAD",
         "url": "/product/aod-9604"
       }
     ],
-    "price": 256.0,
+    "price": 260.0,
     "group": "Single compounds",
     "labelImage": "/assets/products/aod-9604.webp"
   },
@@ -53,12 +53,12 @@
     "offers": [
       {
         "name": "20MG",
-        "price": 256.0,
+        "price": 260.0,
         "currency": "CAD",
         "url": "/product/tesamorelin"
       }
     ],
-    "price": 256.0,
+    "price": 260.0,
     "group": "Single compounds",
     "labelImage": "/assets/products/tesamorelin.webp"
   },
@@ -72,12 +72,12 @@
     "offers": [
       {
         "name": "30MG",
-        "price": 232.0,
+        "price": 230.0,
         "currency": "CAD",
         "url": "/product/mots-c"
       }
     ],
-    "price": 232.0,
+    "price": 230.0,
     "group": "Single compounds"
   },
   {
@@ -90,12 +90,12 @@
     "offers": [
       {
         "name": "1000MG",
-        "price": 248.0,
+        "price": 250.0,
         "currency": "CAD",
         "url": "/product/nad-plus"
       }
     ],
-    "price": 248.0,
+    "price": 250.0,
     "group": "Single compounds"
   },
   {
@@ -108,12 +108,12 @@
     "offers": [
       {
         "name": "CJC 10MG + IPA 10MG",
-        "price": 248.0,
+        "price": 250.0,
         "currency": "CAD",
         "url": "/product/cjc-ipamorelin"
       }
     ],
-    "price": 248.0,
+    "price": 250.0,
     "group": "Blends",
     "labelImage": "/assets/products/cjc-ipamorelin.webp"
   },
@@ -127,12 +127,12 @@
     "offers": [
       {
         "name": "BPC 10 + GHK 50 + TB 10",
-        "price": 248.0,
+        "price": 250.0,
         "currency": "CAD",
         "url": "/product/glow"
       }
     ],
-    "price": 248.0,
+    "price": 250.0,
     "group": "Blends",
     "labelImage": "/assets/products/glow.webp"
   },
@@ -146,12 +146,12 @@
     "offers": [
       {
         "name": "100MG",
-        "price": 224.0,
+        "price": 220.0,
         "currency": "CAD",
         "url": "/product/ghk-cu"
       }
     ],
-    "price": 224.0,
+    "price": 220.0,
     "group": "Single compounds",
     "labelImage": "/assets/products/ghk-cu.webp"
   }
