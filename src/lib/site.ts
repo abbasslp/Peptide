@@ -1,5 +1,5 @@
 export const SITE_NAME = "DRS Peptide";
-export const SITE_URL = "https://drpep.fit";
+export const SITE_URL = "https://www.drspeptide.com";
 
 export const WHATSAPP_NUMBER = "14162789419";
 export const WHATSAPP_DISPLAY = "+1 (416) 278 9419";
