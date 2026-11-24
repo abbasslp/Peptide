@@ -282,7 +282,7 @@ def main() -> None:
             '<div class="product-catalogue-module__-GEO3G__shell max-w-ng-shell mx-auto">'
             '<header class="product-catalogue-module__-GEO3G__heading">'
             '<h2 id="shop-catalogue-title">All products</h2>'
-            '<p style="max-width:36rem;margin:12px auto 0;opacity:.75">Eight formulations. Prices in CAD.</p>'
+            '<p style="max-width:36rem;margin:12px auto 0;opacity:.75">Compare listed strengths and prices.</p>'
             "</header>"
             f'<div class="product-catalogue-module__-GEO3G__grid drs-web-catalog-grid">{cards}</div>'
             "</div></section>"

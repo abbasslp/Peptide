@@ -18,7 +18,6 @@ import {
   orderTotal,
   whatsappUrl,
 } from "../lib/site";
-import { trackAddToCart, trackInitiateCheckout } from "../lib/meta";
 import {
   notifyAddToCart,
   notifyCheckout,
@@ -307,13 +306,13 @@ function renderMiniCart(root: ParentNode) {
       )
       .join("") +
     `<div style="font-weight:800;font-size:18px;padding-top:8px;display:flex;justify-content:space-between"><span>Total</span><span>${formatMoney(total, region)}</span></div>
-     <p style="margin:4px 0 0;opacity:.65;font-size:12px">Shipping to ${REGIONS[region].country} · priced in ${REGIONS[region].currency} · confirm shipping on WhatsApp (${WHATSAPP_DISPLAY})</p>
+     <p style="margin:4px 0 0;opacity:.65;font-size:12px">Shipping to ${REGIONS[region].country} · priced in ${REGIONS[region].currency} · shipping confirmed with the team (${WHATSAPP_DISPLAY})</p>
      <div style="display:grid;gap:8px;margin-top:10px">
        ${
          tooLong
            ? `<button type="button" data-ng-copy-order style="border:0;border-radius:999px;padding:12px 16px;background:#1e4878;color:#fff;font-weight:700;cursor:pointer">Copy order message</button>
               <a href="${whatsappUrl()}" target="_blank" rel="noreferrer" style="display:block;text-align:center;padding:12px 16px;border-radius:999px;border:1px solid #1e4878;color:#1e4878;font-weight:700;text-decoration:none">Open WhatsApp</a>`
-           : `<a href="${checkout}" target="_blank" rel="noreferrer" data-testid="checkout-whatsapp" style="display:block;text-align:center;padding:12px 16px;border-radius:999px;background:#1e4878;color:#fff;font-weight:700;text-decoration:none">Checkout on WhatsApp</a>`
+           : `<a href="${checkout}" target="_blank" rel="noreferrer" data-testid="checkout-whatsapp" style="display:block;text-align:center;padding:12px 16px;border-radius:999px;background:#1e4878;color:#fff;font-weight:700;text-decoration:none">Continue to order</a>`
        }
        <a href="/cart" data-ng-search-link style="display:block;text-align:center;padding:10px 16px;border-radius:999px;border:1px solid #d9e6ee;color:#1e4878;font-weight:700;text-decoration:none">View cart</a>
      </div>`;
@@ -378,7 +377,7 @@ function renderMiniCart(root: ParentNode) {
 function wireStrengthAndQty(root: ParentNode, pathname: string) {
   const pageProduct = productFromPath(pathname);
 
-  root.querySelectorAll<HTMLElement>("[data-nextgen='product-card'], .nextgen-buy-panel-module__ZnX3xa__panel, [class*='product-page'], main").forEach((scope) => {
+  root.querySelectorAll<HTMLElement>("[data-nextgen='product-card'], .nextgen-buy-panel-module__ZnX3xa__panel, [class*='product-page']").forEach((scope) => {
     const strengthBtns = [
       ...scope.querySelectorAll<HTMLButtonElement>('button[data-nextgen="strength"]'),
     ];
@@ -409,8 +408,18 @@ function wireStrengthAndQty(root: ParentNode, pathname: string) {
         updatePriceDisplays(scope, price);
         const cardPrice = scope.querySelector<HTMLElement>("[data-card-price]");
         if (cardPrice) {
-          cardPrice.dataset.cad = String(price);
-          cardPrice.dataset.pricePrefix = "";
+          const cadEl = cardPrice.matches("[data-cad]")
+            ? cardPrice
+            : cardPrice.querySelector<HTMLElement>("[data-cad]");
+          if (cadEl) {
+            cadEl.dataset.cad = String(price);
+            delete cadEl.dataset.pricePrefix;
+          } else {
+            cardPrice.dataset.cad = String(price);
+            cardPrice.dataset.pricePrefix = "";
+          }
+          const fromEl = cardPrice.querySelector<HTMLElement>(".drs-web-card__from");
+          if (fromEl) fromEl.hidden = true;
           applyRegionPrices(scope);
         }
         const err = scope.querySelector<HTMLElement>(".drs-web-card__error");
@@ -569,13 +578,6 @@ function addProductToCart(
       image: product.image,
     });
   writeCart(cart);
-  const region = currentRegion();
-  trackAddToCart({
-    content_name: product.name,
-    content_ids: [product.slug],
-    value: localPrice(price, region) * qty,
-    currency: REGIONS[region].currency,
-  });
   notifyAddToCart({
     slug: product.slug,
     name: product.name,
@@ -672,12 +674,6 @@ function wireDrawers(root: ParentNode) {
         openDialog(cartDialog);
         return;
       }
-      const region = currentRegion();
-      trackInitiateCheckout({
-        value: orderTotal(items, region),
-        currency: REGIONS[region].currency,
-        num_items: items.reduce((n, i) => n + i.qty, 0),
-      });
       notifyCheckout(items);
       const message = buildWhatsAppMessage(items);
       const url = whatsappUrl(message);
@@ -793,7 +789,7 @@ function wireProductTabs(root: ParentNode) {
       "Refrigerate at 2–8°C. Do not freeze.";
     const docsHtml = `
       <h2>Documentation</h2>
-      <p>Product specifications and declared purity appear on this page. For lot-specific questions, contact the team on WhatsApp.</p>`;
+      <p>For questions about a specific lot, contact the team with the lot number from the label.</p>`;
     const storageHtml = `
       <h2>Storage &amp; handling</h2>
       <dl style="display:grid;gap:12px">
@@ -942,13 +938,6 @@ function wireProductPurchase(root: ParentNode) {
       if (existing) existing.qty += qty;
       else cart.push({ slug: product.slug, name: product.name, strength: offer.name, price: offer.price, qty, image: product.image });
       writeCart(cart);
-      const region = currentRegion();
-      trackAddToCart({
-        content_name: product.name,
-        content_ids: [product.slug],
-        value: localPrice(offer.price, region) * qty,
-        currency: REGIONS[region].currency,
-      });
       notifyAddToCart({
         slug: product.slug,
         name: product.name,
@@ -964,12 +953,6 @@ function wireProductPurchase(root: ParentNode) {
     addBtn?.addEventListener("click", add);
     sticky?.querySelector<HTMLButtonElement>("[data-drs-add-proxy]")?.addEventListener("click", add);
     orderBtn?.addEventListener("click", () => {
-      const region = currentRegion();
-      trackInitiateCheckout({
-        value: localPrice(offer.price, region) * qty,
-        currency: REGIONS[region].currency,
-        num_items: qty,
-      });
       const checkoutItem = {
         slug: product.slug,
         name: product.name,
@@ -1230,6 +1213,91 @@ function wireShopCatalog(root: ParentNode) {
   window.scrollTo(0, 0);
 }
 
+function wireCatsRail(root: ParentNode) {
+  root.querySelectorAll<HTMLElement>("[data-drs-cats-rail]").forEach((rail) => {
+    if (rail.dataset.ngCatsWired) return;
+    rail.dataset.ngCatsWired = "1";
+    const wrap = rail.closest<HTMLElement>(".drs-cats__rail-wrap");
+    const dots = [
+      ...(wrap?.querySelectorAll<HTMLElement>("[data-drs-cats-dots] .drs-cats__dot") || []),
+    ];
+    const tiles = [...rail.querySelectorAll<HTMLElement>(".drs-cats__tile")];
+    if (!tiles.length) return;
+
+    const sync = () => {
+      if (!dots.length) return;
+      const railRect = rail.getBoundingClientRect();
+      let best = 0;
+      let bestScore = Number.POSITIVE_INFINITY;
+      tiles.forEach((tile, i) => {
+        const r = tile.getBoundingClientRect();
+        const score = Math.abs(r.left - railRect.left - 8);
+        if (score < bestScore) {
+          bestScore = score;
+          best = i;
+        }
+      });
+      dots.forEach((d, i) => d.setAttribute("data-active", i === best ? "true" : "false"));
+    };
+
+    let dragging = false;
+    let moved = false;
+    let startX = 0;
+    let startLeft = 0;
+
+    rail.addEventListener(
+      "pointerdown",
+      (e) => {
+        if (e.pointerType === "touch") return;
+        if (window.matchMedia("(min-width: 981px)").matches) return;
+        dragging = true;
+        moved = false;
+        startX = e.clientX;
+        startLeft = rail.scrollLeft;
+        rail.classList.add("is-dragging");
+        rail.setPointerCapture(e.pointerId);
+      },
+      { passive: true },
+    );
+    rail.addEventListener(
+      "pointermove",
+      (e) => {
+        if (!dragging) return;
+        const dx = e.clientX - startX;
+        if (Math.abs(dx) > 4) moved = true;
+        rail.scrollLeft = startLeft - dx;
+      },
+      { passive: true },
+    );
+    const endDrag = (e: PointerEvent) => {
+      if (!dragging) return;
+      dragging = false;
+      rail.classList.remove("is-dragging");
+      try {
+        rail.releasePointerCapture(e.pointerId);
+      } catch {
+        /* ignore */
+      }
+      sync();
+    };
+    rail.addEventListener("pointerup", endDrag);
+    rail.addEventListener("pointercancel", endDrag);
+    rail.addEventListener(
+      "click",
+      (e) => {
+        if (!moved) return;
+        e.preventDefault();
+        e.stopPropagation();
+        moved = false;
+      },
+      true,
+    );
+    rail.addEventListener("scroll", () => sync(), { passive: true });
+    window.addEventListener("resize", () => sync(), { passive: true });
+    sync();
+  });
+}
+
 function wireCardGalleries(root: ParentNode) {
   root.querySelectorAll<HTMLElement>("[data-drs-gallery]").forEach((gallery) => {
     if (gallery.dataset.ngGalleryWired) return;
@@ -1353,6 +1421,7 @@ export function NgRuntime({ children }: { children: React.ReactNode }) {
     wireShopFilters(root);
     wireShopCatalog(root);
     wireCardGalleries(root);
+    wireCatsRail(root);
     syncCartBadges(root);
     renderMiniCart(root);
 

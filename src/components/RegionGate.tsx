@@ -2,9 +2,11 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
+  REGION_GEO_COOKIE,
   REGION_OPEN_EVENT,
   REGIONS,
   type Region,
+  isRegion,
   readRegion,
   writeRegion,
 } from "../lib/site";
@@ -25,10 +27,36 @@ const DESKTOP_SRC: VideoSources = {
   h264: "/media/gate-desktop-v2.mp4",
 };
 
+function readGeoCookie(): Region | null {
+  try {
+    const match = document.cookie.match(
+      new RegExp(`(?:^|; )${REGION_GEO_COOKIE}=(CA|ZA)`),
+    );
+    return match && isRegion(match[1]) ? match[1] : null;
+  } catch {
+    return null;
+  }
+}
+
+async function detectRegion(): Promise<Region> {
+  const fromCookie = readGeoCookie();
+  if (fromCookie) return fromCookie;
+  try {
+    const res = await fetch("/api/geo-region", { cache: "no-store" });
+    if (res.ok) {
+      const data = (await res.json()) as { region?: unknown };
+      if (isRegion(data.region)) return data.region;
+    }
+  } catch {
+    // fall through
+  }
+  return "CA";
+}
+
 /**
- * Full-screen country picker. Shown on first visit (no saved region) and whenever
- * something dispatches REGION_OPEN_EVENT. Visibility before hydration is handled by
- * CSS on html[data-region], which an inline head script sets for returning visitors.
+ * Full-screen country picker. Kept for manual changes from the header
+ * (REGION_OPEN_EVENT). First visit auto-selects CA/ZA from IP — the gate
+ * does not block entry.
  */
 export function RegionGate() {
   const [open, setOpen] = useState(false);
@@ -38,15 +66,29 @@ export function RegionGate() {
   const firstOptionRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    const region = readRegion();
-    setSaved(region);
-    if (!region) setOpen(true);
+    let cancelled = false;
+
+    const ensureRegion = async () => {
+      let region = readRegion();
+      if (!region) {
+        region = await detectRegion();
+        if (cancelled) return;
+        writeRegion(region);
+      }
+      if (!cancelled) setSaved(region);
+    };
+
+    void ensureRegion();
+
     const reopen = () => {
       setSaved(readRegion());
       setOpen(true);
     };
     window.addEventListener(REGION_OPEN_EVENT, reopen);
-    return () => window.removeEventListener(REGION_OPEN_EVENT, reopen);
+    return () => {
+      cancelled = true;
+      window.removeEventListener(REGION_OPEN_EVENT, reopen);
+    };
   }, []);
 
   useEffect(() => {
@@ -154,8 +196,7 @@ export function RegionGate() {
           Where are you ordering from?
         </h2>
         <p className="drs-region-gate__lede">
-          We deliver in Canada and South Africa. Prices and your WhatsApp order are shown in your
-          local currency.
+          We deliver in Canada and South Africa. Prices are shown in your local currency.
         </p>
 
         <div className="drs-region-gate__options">

@@ -6,7 +6,6 @@ html[data-region="ZA"] [data-currency-code]:not([data-price-region="ZA"]) {
   visibility: hidden;
 }
 
-html:not([data-region]) body,
 html[data-region-open] body {
   overflow: hidden;
 }
@@ -22,22 +21,19 @@ html[data-region-open] body {
   color: #fff;
   background: #0f2232 center / cover no-repeat;
   font-family: var(--font-ng-body, Manrope, system-ui, sans-serif);
-  opacity: 1;
-  visibility: visible;
-  transition: opacity 0.45s ease, visibility 0s linear 0s;
-}
-
-/* Poster only while the gate can be seen, so returning visitors never download it. */
-html:not([data-region]) .drs-region-gate,
-.drs-region-gate[data-open="true"] {
-  background-image: url("/media/gate-mobile-v2.webp");
-}
-
-html[data-region] .drs-region-gate[data-open="false"] {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
   transition: opacity 0.45s ease, visibility 0s linear 0.45s;
+}
+
+/* Manual open from the header only — first visit is IP-auto and never blocks. */
+.drs-region-gate[data-open="true"] {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  background-image: url("/media/gate-mobile-v2.webp");
+  transition: opacity 0.45s ease, visibility 0s linear 0s;
 }
 
 .drs-region-gate__video {
@@ -55,7 +51,6 @@ html[data-region] .drs-region-gate[data-open="false"] {
 }
 
 @media (min-width: 760px) {
-  html:not([data-region]) .drs-region-gate,
   .drs-region-gate[data-open="true"] {
     background-image: url("/media/gate-desktop-v2.webp");
   }
@@ -255,7 +250,6 @@ html[data-region] .drs-region-gate[data-open="false"] {
   }
 }
 
-html:not([data-region]) .drs-region-gate__panel > *,
 .drs-region-gate[data-open="true"] .drs-region-gate__panel > * {
   animation: drs-region-in 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }

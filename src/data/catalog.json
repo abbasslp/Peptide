@@ -2,7 +2,7 @@
   {
     "slug": "retatrutide",
     "name": "Retatrutide",
-    "description": "Available in 30 mg and 40 mg presentations.",
+    "description": "A multi-pathway metabolic peptide listing, available in 30 mg and 40 mg pens for clinician-guided body-composition protocols.",
     "family": "weight",
     "image": "/assets/products/kit/kit-closed-600.webp",
     "href": "/product/retatrutide",
@@ -27,7 +27,7 @@
   {
     "slug": "aod-9604",
     "name": "AOD 9604",
-    "description": "AOD 9604 in a 20 mg presentation.",
+    "description": "A 20 mg AOD 9604 pen listing, often discussed in body-composition protocols that focus on fat-metabolism pathways under medical supervision.",
     "family": "weight",
     "image": "/assets/products/kit/kit-closed-600.webp",
     "href": "/product/aod-9604",
@@ -46,7 +46,7 @@
   {
     "slug": "tesamorelin",
     "name": "Tesamorelin",
-    "description": "Tesamorelin in a 20 mg presentation.",
+    "description": "A 20 mg Tesamorelin pen listing, commonly discussed for visceral/abdominal body-composition protocols under clinician supervision.",
     "family": "weight",
     "image": "/assets/products/kit/kit-closed-600.webp",
     "href": "/product/tesamorelin",
@@ -65,7 +65,7 @@
   {
     "slug": "mots-c",
     "name": "MOTS-C",
-    "description": "MOTS-C in a 30 mg presentation.",
+    "description": "A 30 mg MOTS-C pen listing, often discussed for mitochondrial / metabolic-performance support under medical supervision.",
     "family": "performance",
     "image": "/assets/products/kit/kit-closed-600.webp",
     "href": "/product/mots-c",
@@ -83,7 +83,7 @@
   {
     "slug": "nad-plus",
     "name": "NAD+",
-    "description": "NAD+ in a 1000 mg presentation.",
+    "description": "A 1000 mg NAD+ pen listing, commonly discussed for cellular-energy and recovery-focused wellness protocols under medical supervision.",
     "family": "performance",
     "image": "/assets/products/kit/kit-closed-600.webp",
     "href": "/product/nad-plus",
@@ -101,7 +101,7 @@
   {
     "slug": "cjc-ipamorelin",
     "name": "CJC (DAC) + Ipamorelin",
-    "description": "A blend listing CJC (DAC) 10 mg and Ipamorelin 10 mg.",
+    "description": "A CJC (DAC) 10 mg + Ipamorelin 10 mg blend, commonly discussed for recovery, sleep-support and GH-pathway protocols under medical supervision.",
     "family": "recovery",
     "image": "/assets/products/kit/kit-closed-600.webp",
     "href": "/product/cjc-ipamorelin",
@@ -120,7 +120,7 @@
   {
     "slug": "glow",
     "name": "GLOW",
-    "description": "A three-component blend of BPC-157, GHK-Cu and TB-500.",
+    "description": "A recovery blend of BPC-157, GHK-Cu and TB-500 \u2014 commonly discussed for tissue-support, recovery and skin-appearance focused protocols under medical supervision.",
     "family": "recovery",
     "image": "/assets/products/kit/kit-closed-600.webp",
     "href": "/product/glow",
@@ -139,7 +139,7 @@
   {
     "slug": "ghk-cu",
     "name": "GHK-Cu",
-    "description": "GHK-Cu in a 100 mg presentation.",
+    "description": "A 100 mg GHK-Cu copper-peptide pen listing, commonly discussed for skin-appearance and tissue-support protocols under medical supervision.",
     "family": "skin",
     "image": "/assets/products/kit/kit-closed-600.webp",
     "href": "/product/ghk-cu",

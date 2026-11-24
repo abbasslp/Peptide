@@ -3,6 +3,7 @@ import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import {
   CONTACT_EMAIL,
+  REGION_GEO_COOKIE,
   REGION_KEY,
   SITE_NAME,
   WHATSAPP_DISPLAY,
@@ -15,10 +16,14 @@ import {
   websiteJsonLd,
 } from "../lib/seo";
 import { RegionGate } from "../components/RegionGate";
-import { MetaPixel } from "../components/MetaPixel";
+import { AgeTermsGate } from "../components/AgeTermsGate";
+import { EmailCaptureModal } from "../components/EmailCaptureModal";
+import { FooterEmailSignup } from "../components/FooterEmailSignup";
+import { ConsultMount } from "../components/ConsultMount";
 import { JsonLd } from "../components/JsonLd";
 
-const REGION_BOOT_SCRIPT = `try{var r=localStorage.getItem(${JSON.stringify(REGION_KEY)});if(r==="CA"||r==="ZA")document.documentElement.dataset.region=r}catch(e){}`;
+/** Saved preference wins; otherwise apply IP geo cookie (ZA zone → ZA, else CA). */
+const REGION_BOOT_SCRIPT = `try{var k=${JSON.stringify(REGION_KEY)};var r=localStorage.getItem(k);if(r!=="CA"&&r!=="ZA"){var m=document.cookie.match(/(?:^|; )${REGION_GEO_COOKIE}=(CA|ZA)/);r=m?m[1]:"CA";localStorage.setItem(k,r)}document.documentElement.dataset.region=r}catch(e){}`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -27,7 +32,7 @@ export const metadata: Metadata = {
     template: `%s | ${SITE_NAME}`,
   },
   description:
-    "Buy peptide pens in Canada from DRS Peptide. Retatrutide, Tesamorelin, GHK-Cu and more with clear CAD prices, cool-packed shipping, and WhatsApp checkout.",
+    "Browse the DRS Peptide catalogue, with listed strengths, CAD pricing and ordering information.",
   keywords: SITE_KEYWORDS,
   applicationName: SITE_NAME,
   authors: [{ name: SITE_NAME, url: SITE_URL }],
@@ -54,7 +59,7 @@ export const metadata: Metadata = {
     siteName: SITE_NAME,
     title: `${SITE_NAME} | Buy Peptides in Canada · CAD Pricing`,
     description:
-      "Peptide pens for Canada with published CAD prices, cool shipping, and WhatsApp ordering.",
+      "Peptide pens for Canada with published CAD prices and cool shipping.",
     images: [
       {
         url: DEFAULT_OG_IMAGE,
@@ -66,7 +71,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `${SITE_NAME} | Buy Peptides in Canada`,
     description:
-      "Retatrutide, Tesamorelin, GHK-Cu and more — CAD pricing and Canadian shipping.",
+      "Browse DRS Peptide listings, CAD prices and ordering information.",
     images: [DEFAULT_OG_IMAGE],
   },
   robots: {
@@ -104,15 +109,18 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: REGION_BOOT_SCRIPT }} />
         <link rel="stylesheet" href="/styles/ngpeptide.css?v=4" />
         <link rel="stylesheet" href="/styles/dispatch-whatsapp.css?v=2" />
-        <link rel="stylesheet" href="/styles/pdp-drs.css?v=6" />
-        <link rel="stylesheet" href="/styles/web-match.css?v=67" />
-        <link rel="stylesheet" href="/styles/region.css?v=10" />
+        <link rel="stylesheet" href="/styles/pdp-drs.css?v=14" />
+        <link rel="stylesheet" href="/styles/web-match.css?v=100" />
+        <link rel="stylesheet" href="/styles/region.css?v=11" />
         <JsonLd data={[organizationJsonLd(), websiteJsonLd()]} />
       </head>
       <body>
         {children}
         <RegionGate />
-        <MetaPixel />
+        <AgeTermsGate />
+        <EmailCaptureModal />
+        <FooterEmailSignup />
+        <ConsultMount />
         <Analytics />
       </body>
     </html>

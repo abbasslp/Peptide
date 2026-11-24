@@ -114,7 +114,7 @@ export default function CartPage() {
           <h1 className="m-0 mt-1 text-3xl font-bold">Your cart</h1>
           <p className="m-0 mt-2 opacity-70">
             {count === 0
-              ? "No items yet. Browse the catalogue, then continue on WhatsApp."
+              ? "No items yet. Browse the catalogue and add what you need."
               : `${count} item${count === 1 ? "" : "s"} · priced in ${REGIONS[region].currency}`}
           </p>
           <button
@@ -205,7 +205,7 @@ export default function CartPage() {
               <span>{formatMoney(total, region)}</span>
             </div>
             <p className="mt-2 text-sm opacity-65">
-              Final shipping and taxes are confirmed on WhatsApp (
+              Final shipping and taxes are confirmed with the team (
               {WHATSAPP_DISPLAY}).
             </p>
             {tooLong ? (
@@ -242,7 +242,7 @@ export default function CartPage() {
                 className="mt-4 inline-flex w-full items-center justify-center rounded-full bg-[#0b2a3d] px-5 py-3 font-bold text-white no-underline"
                 onClick={startCheckout}
               >
-                Checkout on WhatsApp
+                Continue to order
               </a>
             )}
             <button

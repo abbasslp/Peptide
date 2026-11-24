@@ -30,6 +30,8 @@ export type Region = "CA" | "ZA";
 export const REGION_KEY = "drspeptide-region";
 export const REGION_EVENT = "drspeptide-region";
 export const REGION_OPEN_EVENT = "drspeptide-region-open";
+/** Set by middleware from IP; used only when the visitor has no saved preference. */
+export const REGION_GEO_COOKIE = "drspeptide-region-geo";
 
 /** Fixed CAD→ZAR rate for South African pricing; prices are rounded to the nearest R10. */
 export const CAD_TO_ZAR = 13;

@@ -15,12 +15,12 @@ const LEGAL = {
   "privacy-policy": {
     title: "Privacy Policy",
     description:
-      "How DRS Peptide collects and uses personal information for website visits, orders and customer support.",
+      "How DRS Peptide collects, uses, stores, and safeguards personal information through our website and related services.",
   },
   "refund-return-policy": {
-    title: "Refund & Return Policy",
+    title: "Returns & Refunds Policy",
     description:
-      "Refund and return terms for DRS Peptide orders confirmed on WhatsApp.",
+      "DRS Peptide returns and refunds policy: all sales final, with limited remedies for damaged, defective, or incorrect items.",
   },
   "shipping-policy": {
     title: "Shipping Policy | Canada Delivery",

@@ -7,12 +7,11 @@ import { HOME_FAQS, buildPageMetadata, faqJsonLd } from "../../lib/seo";
 export const metadata: Metadata = buildPageMetadata({
   title: "FAQ | Ordering Peptides in Canada",
   description:
-    "Answers about Canadian shipping, CAD pricing, WhatsApp checkout, cold packing, and storage for DRS Peptide pens.",
+    "Answers about Canadian shipping, CAD pricing, cold packing, and storage for DRS Peptide pens.",
   path: "/faq",
   keywords: [
     "peptide faq canada",
     "peptide shipping canada",
-    "whatsapp peptide order",
   ],
 });
 

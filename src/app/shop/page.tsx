@@ -12,9 +12,9 @@ import {
 import { listProductSlugs } from "../../lib/content";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Shop Peptides in Canada | Full Catalogue",
+  title: "Shop Peptides in Canada | Full Catalogue · CAD",
   description:
-    "Shop the full DRS Peptide catalogue in Canada. Eight peptide pens with CAD prices for weight, performance, recovery and skin support.",
+    "Shop peptide pens in Canada — compare strengths and CAD prices, then confirm cool-packed shipping with DRS Peptide.",
   path: "/shop",
   keywords: [...SITE_KEYWORDS, "peptide shop canada", "peptide catalogue canada"],
 });

@@ -14,133 +14,16 @@ CONTENT = ROOT / "src" / "content"
 PRODUCTS_DIR = CONTENT / "products"
 CATALOG = json.loads((ROOT / "src" / "data" / "catalog.json").read_text())
 
-# Brochure CAD details
-DETAILS = {
-    "retatrutide": {
-        "group": "Weight Management",
-        "family": "weight",
-        "summary": "Appetite control, weight management, fat burning and metabolism support.",
-        "benefits": [
-            "Appetite Control & Weight Management",
-            "Fat Burning & Metabolism Support",
-            "Improved Insulin Sensitivity",
-            "Support for Fatty Liver Health",
-            "Cholesterol & Triglyceride Support",
-            "Helps Reduce Inflammation",
-        ],
-        "dosage": [
-            "Medical supervision required.",
-            "RETA 30MG: 10 clicks of the pen = 1 mg",
-            "RETA 40MG: 10 clicks of the pen = 1.33 mg",
-        ],
-        "notice": "Do not use or adjust dosage without medical supervision.",
-    },
-    "aod-9604": {
-        "group": "Weight Management",
-        "family": "weight",
-        "summary": "Supports fat burning, especially abdominal and love-handle fat.",
-        "benefits": [
-            "Supports Fat Burning, Especially Abdominal & Love-Handle Fat",
-            "Ideal for Cutting Phases in Professional Athletes with Body Fat Below 15%",
-        ],
-        "dosage": ["10 clicks of the pen = 0.7 mg"],
-        "notice": "Information is for general guidance. Medical supervision is advised.",
-    },
-    "tesamorelin": {
-        "group": "Weight Management",
-        "family": "weight",
-        "summary": "Supports visceral fat reduction, growth hormone release, recovery and sleep quality.",
-        "benefits": [
-            "Supports Fat Burning, Especially Visceral Fat Reduction",
-            "Supports Growth Hormone Release",
-            "Improves Recovery",
-            "Improves Sleep Quality",
-        ],
-        "dosage": ["15 clicks of the pen = 1 mg"],
-        "notice": "Information is for general guidance. Medical supervision is advised.",
-    },
-    "mots-c": {
-        "group": "Performance & Longevity",
-        "family": "performance",
-        "summary": "Supports energy, metabolism, insulin sensitivity, endurance and fat burning.",
-        "benefits": [
-            "Increased Energy",
-            "Improved Metabolism & Insulin Sensitivity",
-            "Enhanced Endurance",
-            "Supports Fat Burning",
-        ],
-        "dosage": ["10 clicks of the pen = 1 mg"],
-        "notice": "Information is for general guidance. Medical supervision is advised.",
-    },
-    "nad-plus": {
-        "group": "Performance & Longevity",
-        "family": "performance",
-        "summary": "Cellular rejuvenation and energy — supports cell recovery, healthy aging and vitality.",
-        "benefits": [
-            "Supports Cellular Energy Production",
-            "Supports Cell Recovery & Function",
-            "Supports Healthy Aging Processes",
-            "Promotes Vitality & Rejuvenation",
-        ],
-        "dosage": ["15 clicks of the pen = 50 mg"],
-        "notice": "Information is for general guidance. Medical supervision is advised.",
-    },
-    "cjc-ipamorelin": {
-        "group": "Advanced Recovery & Regeneration",
-        "family": "recovery",
-        "summary": "CJC-1296 (DAC) 10 mg + Ipamorelin 10 mg for recovery, sleep and lean muscle support.",
-        "benefits": [
-            "Supports Growth Hormone Release",
-            "Improved Recovery",
-            "Improved Sleep Quality",
-            "Supports Cutting & Lean Muscle Growth",
-            "Supports Lean Muscle Development",
-        ],
-        "dosage": ["9 clicks of the pen = 300 mcg CJC + 300 mcg IPA"],
-        "notice": "Information is for general guidance. Medical supervision is advised.",
-    },
-    "glow": {
-        "group": "Advanced Recovery & Regeneration",
-        "family": "recovery",
-        "summary": "BPC-157 10 mg + GHK-Cu 50 mg + TB-500 10 mg for tissue repair, skin, hair and recovery.",
-        "benefits": [
-            "Tissue Repair & Regeneration",
-            "Supports Muscle, Tendon & Ligament Repair",
-            "Supports Healthy Skin & Hair",
-            "Supports Recovery & Regeneration",
-        ],
-        "dosage": ["Regular dosage: 10 pen clicks, 5 days per week"],
-        "notice": "Do not use or adjust dosage without medical supervision.",
-    },
-    "ghk-cu": {
-        "group": "Skin & Aesthetic Support",
-        "family": "skin",
-        "summary": "Supports collagen and elastin production, skin rejuvenation and tissue repair.",
-        "benefits": [
-            "Supports Collagen & Elastin Production",
-            "Promotes Skin Rejuvenation",
-            "Helps Reduce Inflammation",
-            "Supports Tissue Repair & Regeneration",
-        ],
-        "dosage": ["6 clicks of the pen = 2 mg"],
-        "notice": "Information is for general guidance. Medical supervision is advised.",
-    },
-}
-
-INTRO = {
-    "retatrutide": "Appetite control, weight management, fat burning and metabolism support. Medical supervision required.",
-    "aod-9604": "Supports fat burning, especially abdominal and love-handle fat. Ideal for cutting phases.",
-    "tesamorelin": "Supports visceral fat reduction, growth hormone release, recovery and sleep quality.",
-    "mots-c": "Supports energy, metabolism, insulin sensitivity, endurance and fat burning.",
-    "nad-plus": "Cellular rejuvenation and energy — supports cell recovery, healthy aging and vitality.",
-    "cjc-ipamorelin": "Blend of CJC-1296 (DAC) 10 mg and Ipamorelin 10 mg for recovery, sleep and lean muscle support.",
-    "glow": "BPC-157 10 mg + GHK-Cu 50 mg + TB-500 10 mg for tissue repair, skin, hair and recovery.",
-    "ghk-cu": "Supports collagen and elastin production, skin rejuvenation, inflammation and tissue repair.",
+FAMILY_LABELS = {
+    "weight": "Retatrutide, AOD 9604 & Tesamorelin",
+    "performance": "MOTS-C & NAD+",
+    "recovery": "Blends",
+    "skin": "GHK-Cu",
 }
 
 COMPOSITION = {
     "glow": ["BPC-157 10 mg", "GHK-Cu 50 mg", "TB-500 10 mg"],
-    "cjc-ipamorelin": ["CJC-1296 (DAC) 10 mg", "Ipamorelin 10 mg"],
+    "cjc-ipamorelin": ["CJC (DAC) 10 mg", "Ipamorelin 10 mg"],
 }
 
 RELATED = {
@@ -301,7 +184,7 @@ def related_card(p: dict) -> str:
         f'<a class="drs-pdp-related-card" href="{p["href"]}">'
         f'<div class="drs-pdp-related-card__media"><img alt="" loading="lazy" decoding="async" src="{p["image"]}"/></div>'
         f'<div class="drs-pdp-related-card__body">'
-        f'<span class="drs-pdp-related-card__group">{esc(DETAILS[p["slug"]]["group"])}</span>'
+        f'<span class="drs-pdp-related-card__group">{esc(FAMILY_LABELS[p["family"]])}</span>'
         f"<h3>{esc(p['name'])}</h3>"
         f'<p class="drs-pdp-related-card__meta">{meta}</p>'
         f'<p class="drs-pdp-related-card__price">{from_label}<span {cad_attr(first["price"])}>{money(first["price"])}</span> <small data-currency-code>CAD</small></p>'
@@ -324,9 +207,8 @@ def faq_html(product: dict) -> str:
             "and away from light. Refrigerate it as soon as your package arrives.",
         ),
         (
-            "Do I need medical supervision?",
-            "Yes. Whether this product suits you, and at what dose, should be decided with a licensed healthcare "
-            "provider. The dosage notes on this page are general guidance, not medical advice.",
+            "Who can answer medical questions?",
+            "Speak with a licensed healthcare professional for medical questions.",
         ),
         (
             "Where do you ship?",
@@ -345,12 +227,11 @@ def faq_html(product: dict) -> str:
 
 def build_main(product: dict) -> str:
     slug = product["slug"]
-    meta = DETAILS[slug]
+    family = product["family"]
+    group = esc(FAMILY_LABELS[family])
     name = esc(product["name"])
     first = product["offers"][0]
     price = first["price"]
-    benefits = "".join(f"<li>{icon(ICON_CHECK, 16, 2.4)}<span>{esc(b)}</span></li>" for b in meta["benefits"])
-    dosage_rows = "".join(f"<li>{esc(d)}</li>" for d in meta["dosage"])
     by_slug = {p["slug"]: p for p in CATALOG}
     related_html = "".join(related_card(by_slug[s]) for s in RELATED[slug])
     sticky_strength = (
@@ -368,16 +249,16 @@ def build_main(product: dict) -> str:
     <nav class="drs-pdp-crumb" aria-label="Breadcrumb">
       <a href="/shop">Shop</a>
       <span aria-hidden="true">/</span>
-      <a href="/shop?family={meta["family"]}">{esc(meta["group"])}</a>
+      <a href="/shop?family={family}">{group}</a>
       <span aria-hidden="true">/</span>
       <span aria-current="page">{name}</span>
     </nav>
     <div class="drs-pdp-grid">
       {gallery_html(product)}
       <div class="drs-pdp-info" id="purchase">
-        <a class="drs-pdp-eyebrow" href="/shop?family={meta["family"]}">{esc(meta["group"])}</a>
+        <a class="drs-pdp-eyebrow" href="/shop?family={family}">{group}</a>
         <h1 class="drs-pdp-title">{name}</h1>
-        <p class="drs-pdp-summary">{esc(meta["summary"])}</p>
+        <p class="drs-pdp-summary">{esc(product["description"])}</p>
         {composition_html(slug)}
         <div class="drs-buy" data-drs-buy data-slug="{slug}">
           <div class="drs-buy__price">
@@ -402,7 +283,7 @@ def build_main(product: dict) -> str:
         <ul class="drs-pdp-assure">
           <li>{icon(ICON_SNOW)}<span><strong>Ships cool, keep refrigerated</strong>Store at 2–8 °C. Do not freeze.</span></li>
           <li>{icon(ICON_TRUCK)}<span><strong>Delivery in Canada &amp; South Africa</strong>Tracking sent in your WhatsApp chat.</span></li>
-          <li>{icon(ICON_SHIELD)}<span><strong>Use under medical supervision</strong>Dosing set with a licensed provider.</span></li>
+          <li>{icon(ICON_SHIELD)}<span><strong>Medical questions</strong>Speak with a licensed healthcare professional.</span></li>
         </ul>
         <a class="drs-pdp-ask" href="{ask}" target="_blank" rel="noopener noreferrer">{icon(ICON_CHAT, 16)}<span>Have a question? Ask us on WhatsApp</span></a>
       </div>
@@ -414,27 +295,14 @@ def build_main(product: dict) -> str:
   <div class="product-page-module__s_TXDW__shell">
     <header class="drs-pdp-section-head">
       <span class="drs-pdp-kicker">Product details</span>
-      <h2 id="product-details-title">About {name}</h2>
-      <p>{esc(INTRO[slug])}</p>
+      <h2 id="product-details-title">Storage &amp; handling</h2>
     </header>
-    <div class="drs-pdp-cards">
-      <article class="drs-pdp-card drs-pdp-card--benefits">
-        <h3>Key benefits</h3>
-        <ul class="drs-pdp-benefits">{benefits}</ul>
-      </article>
-      <article class="drs-pdp-card">
-        <h3>Dosage guidance</h3>
-        <ol class="drs-pdp-dose">{dosage_rows}</ol>
-        <p class="drs-pdp-card__note">{esc(meta["notice"])}</p>
-      </article>
-      <article class="drs-pdp-card">
-        <h3>Storage &amp; handling</h3>
-        <dl class="drs-pdp-specs">
-          <div><dt>Storage</dt><dd>Refrigerate at 2–8 °C. Do not freeze.</dd></div>
-          <div><dt>Between uses</dt><dd>Keep capped, in its case and away from light.</dd></div>
-          <div><dt>Before use</dt><dd>Check the label and expiry. The solution should be clear.</dd></div>
-        </dl>
-      </article>
+    <div class="drs-pdp-card">
+      <dl class="drs-pdp-specs">
+        <div><dt>Storage</dt><dd>Refrigerate at 2–8 °C. Do not freeze.</dd></div>
+        <div><dt>Packaging</dt><dd>Keep capped, in its case and away from light.</dd></div>
+        <div><dt>Label</dt><dd>Check the product name and expiry on the label.</dd></div>
+      </dl>
     </div>
     <div class="drs-pdp-kit">
       <div class="drs-pdp-kit__media"><img alt="DRS Peptide travel case, pen needles and pen laid out" loading="lazy" decoding="async" src="/assets/products/kit/kit-components.webp"/></div>
@@ -442,8 +310,8 @@ def build_main(product: dict) -> str:
         <span class="drs-pdp-kicker">In the case</span>
         <h2>Everything you need, in one travel case</h2>
         <ul>
-          <li>{icon(ICON_CHECK, 16, 2.4)}<span><strong>{name} pen</strong>Ready to use, with a click dial for measured doses.</span></li>
-          <li>{icon(ICON_CHECK, 16, 2.4)}<span><strong>Pen needles</strong>Single-use needles that screw onto the pen.</span></li>
+          <li>{icon(ICON_CHECK, 16, 2.4)}<span><strong>{name} pen</strong>Pen with a removable cap.</span></li>
+          <li>{icon(ICON_CHECK, 16, 2.4)}<span><strong>Pen needles</strong>Single-use pen needles.</span></li>
           <li>{icon(ICON_CHECK, 16, 2.4)}<span><strong>Hard travel case</strong>Keeps the pen protected and out of the light.</span></li>
         </ul>
       </div>
@@ -494,11 +362,11 @@ def extract_shell(html_text: str) -> tuple[str, str]:
 
 
 def main() -> None:
-    by_slug = {p["slug"]: p for p in CATALOG}
-    for slug in DETAILS:
+    for product in CATALOG:
+        slug = product["slug"]
         path = PRODUCTS_DIR / f"{slug}.html"
         prefix, suffix = extract_shell(path.read_text())
-        main_html = build_main(by_slug[slug])
+        main_html = build_main(product)
         for bad in ["GLP-3", "TRZ", "KLOW Blend", "Hospira", "Epithalon", "5-Amino"]:
             if bad in main_html:
                 raise SystemExit(f"leftover {bad} in {slug} main")

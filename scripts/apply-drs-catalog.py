@@ -19,15 +19,9 @@ PRODUCTS = [
         "slug": "retatrutide",
         "name": "Retatrutide",
         "family": "weight",
-        "group": "Weight Management",
-        "description": "Appetite control, weight management, fat burning and metabolism support. Medical supervision required.",
+        "group": "Retatrutide, AOD 9604 & Tesamorelin",
+        "description": "Available in 30 mg and 40 mg presentations.",
         "image": "/assets/products/retatrutide.webp",
-        "benefits": [
-            "Appetite Control & Weight Management",
-            "Fat Burning & Metabolism Support",
-            "Improved Insulin Sensitivity",
-            "Support for Fatty Liver Health",
-        ],
         "offers": [
             {"name": "30MG", "price": 340.0},
             {"name": "40MG", "price": 390.0},
@@ -37,73 +31,45 @@ PRODUCTS = [
         "slug": "aod-9604",
         "name": "AOD 9604",
         "family": "weight",
-        "group": "Weight Management",
-        "description": "Supports fat burning, especially abdominal and love-handle fat. Ideal for cutting phases.",
+        "group": "Retatrutide, AOD 9604 & Tesamorelin",
+        "description": "AOD 9604 in a 20 mg presentation.",
         "image": "/assets/products/aod-9604.webp",
-        "benefits": [
-            "Supports Fat Burning, Especially Abdominal & Love-Handle Fat",
-            "Ideal for Cutting Phases in Professional Athletes with Body Fat Below 15%",
-        ],
         "offers": [{"name": "20MG", "price": 320.0}],
     },
     {
         "slug": "tesamorelin",
         "name": "Tesamorelin",
         "family": "weight",
-        "group": "Weight Management",
-        "description": "Supports visceral fat reduction, growth hormone release, recovery and sleep quality.",
+        "group": "Retatrutide, AOD 9604 & Tesamorelin",
+        "description": "Tesamorelin in a 20 mg presentation.",
         "image": "/assets/products/tesamorelin.webp",
-        "benefits": [
-            "Supports Fat Burning, Especially Visceral Fat Reduction",
-            "Supports Growth Hormone Release",
-            "Improves Recovery",
-            "Improves Sleep Quality",
-        ],
         "offers": [{"name": "20MG", "price": 320.0}],
     },
     {
         "slug": "mots-c",
         "name": "MOTS-C",
         "family": "performance",
-        "group": "Performance & Longevity",
-        "description": "Supports energy, metabolism, insulin sensitivity, endurance and fat burning.",
+        "group": "MOTS-C & NAD+",
+        "description": "MOTS-C in a 30 mg presentation.",
         "image": "/assets/products/pen.webp",
-        "benefits": [
-            "Increased Energy",
-            "Improved Metabolism & Insulin Sensitivity",
-            "Enhanced Endurance",
-            "Supports Fat Burning",
-        ],
         "offers": [{"name": "30MG", "price": 290.0}],
     },
     {
         "slug": "nad-plus",
         "name": "NAD+",
         "family": "performance",
-        "group": "Performance & Longevity",
-        "description": "Cellular rejuvenation and energy — supports cell recovery, healthy aging and vitality.",
+        "group": "MOTS-C & NAD+",
+        "description": "NAD+ in a 1000 mg presentation.",
         "image": "/assets/products/pen.webp",
-        "benefits": [
-            "Supports Cellular Energy Production",
-            "Supports Cell Recovery & Function",
-            "Supports Healthy Aging Processes",
-            "Promotes Vitality & Rejuvenation",
-        ],
         "offers": [{"name": "1000MG", "price": 310.0}],
     },
     {
         "slug": "cjc-ipamorelin",
         "name": "CJC (DAC) + Ipamorelin",
         "family": "recovery",
-        "group": "Advanced Recovery & Regeneration",
-        "description": "Blend of CJC-1296 (DAC) 10 mg and Ipamorelin 10 mg for recovery, sleep and lean muscle support.",
+        "group": "Blends",
+        "description": "A blend listing CJC (DAC) 10 mg and Ipamorelin 10 mg.",
         "image": "/assets/products/cjc-ipamorelin.webp",
-        "benefits": [
-            "Supports Growth Hormone Release",
-            "Improved Recovery",
-            "Improved Sleep Quality",
-            "Supports Cutting & Lean Muscle Growth",
-        ],
         "offers": [
             {
                 "name": "CJC 10MG + IPA 10MG",
@@ -116,15 +82,9 @@ PRODUCTS = [
         "slug": "glow",
         "name": "GLOW",
         "family": "recovery",
-        "group": "Advanced Recovery & Regeneration",
-        "description": "BPC-157 10 mg + GHK-Cu 50 mg + TB-500 10 mg for tissue repair, skin, hair and recovery.",
+        "group": "Blends",
+        "description": "A three-component blend of BPC-157, GHK-Cu and TB-500.",
         "image": "/assets/products/glow.webp",
-        "benefits": [
-            "Tissue Repair & Regeneration",
-            "Supports Muscle, Tendon & Ligament Repair",
-            "Supports Healthy Skin & Hair",
-            "Supports Recovery & Regeneration",
-        ],
         "offers": [
             {
                 "name": "BPC 10 + GHK 50 + TB 10",
@@ -137,15 +97,9 @@ PRODUCTS = [
         "slug": "ghk-cu",
         "name": "GHK-Cu",
         "family": "skin",
-        "group": "Skin & Aesthetic Support",
-        "description": "Supports collagen and elastin production, skin rejuvenation, inflammation and tissue repair.",
+        "group": "GHK-Cu",
+        "description": "GHK-Cu in a 100 mg presentation.",
         "image": "/assets/products/ghk-cu.webp",
-        "benefits": [
-            "Supports Collagen & Elastin Production",
-            "Promotes Skin Rejuvenation",
-            "Helps Reduce Inflammation",
-            "Supports Tissue Repair & Regeneration",
-        ],
         "offers": [{"name": "100MG", "price": 280.0}],
     },
 ]
@@ -154,8 +108,7 @@ BRAND = "DRS Peptide"
 TAGLINE = "Precision Peptide Science"
 HERO_TITLE = "Discover the DRS Peptide collection."
 HERO_COPY = (
-    "Advanced peptide formulations for recovery, performance, weight management "
-    "and overall well-being — priced in CAD. Build your basket and continue on WhatsApp."
+    "Browse the catalogue, compare listed strengths and prices in your local currency, and see how ordering works."
 )
 
 EYE_SVG = (
@@ -334,21 +287,21 @@ def brand_replace(text: str) -> str:
         ("Enter NextGen", f"Enter {BRAND}"),
         ("NextGen", BRAND),
         ("NG Peptide", BRAND),
-        ("Research use only", "Precision peptide science"),
-        ("Research Use Only", "Precision Peptide Science"),
-        ("Purity &gt; 99% · Research Use Only", f"{TAGLINE}"),
+        ("Purity &gt; 99% · Research Use Only", TAGLINE),
         ("Purity > 99% · Research Use Only", TAGLINE),
+        ("Research use only", "Precision peptide science"),
+        ("Research Use Only", TAGLINE),
         (
             "Dr Peptide supplies research compounds exclusively for in vitro and laboratory work. Confirm both statements to continue.",
-            f"{BRAND} supplies advanced peptide formulations. Confirm both statements to continue.",
+            f"Browse the {BRAND} catalogue.",
         ),
         (
             "I am a qualified researcher purchasing for in vitro or laboratory research only — not for human or veterinary use.",
-            "I understand dosages require medical supervision and products are for personal use as advised by a qualified clinician.",
+            "I have read the medical disclaimer.",
         ),
         (
             "By proceeding, you affirm the statements above are true. Products are not for human or veterinary use and are not intended for diagnostic procedures.",
-            "By proceeding, you affirm the statements above are true. Always follow medical advice for dosing and use.",
+            "For medical questions, speak with a licensed healthcare professional.",
         ),
         ("Not a researcher?", "Prefer not to continue?"),
         ("Preparing your lab", "Preparing your catalogue"),
@@ -511,7 +464,7 @@ def rebuild_shop() -> None:
     shop = shop_path.read_text() if shop_path.exists() else home
 
     cards = "".join(build_card(p, 800 + i) for i, p in enumerate(PRODUCTS))
-    section = f'''<section aria-labelledby="shop-catalogue-title" class="product-catalogue-module__-GEO3G__section" data-screen-label="drs-shop-catalogue" style="padding-block:48px"><div class="product-catalogue-module__-GEO3G__shell max-w-ng-shell mx-auto"><header class="product-catalogue-module__-GEO3G__heading"><h2 id="shop-catalogue-title">Product catalogue</h2><p style="max-width:40rem;margin:12px auto 0;opacity:.75">Weight management, energy, recovery and skin — CAD pricing. Build your basket and continue on WhatsApp.</p></header><div class="product-catalogue-module__-GEO3G__grid">{cards}</div></div></section>'''
+    section = f'''<section aria-labelledby="shop-catalogue-title" class="product-catalogue-module__-GEO3G__section" data-screen-label="drs-shop-catalogue" style="padding-block:48px"><div class="product-catalogue-module__-GEO3G__shell max-w-ng-shell mx-auto"><header class="product-catalogue-module__-GEO3G__heading"><h2 id="shop-catalogue-title">Product catalogue</h2><p style="max-width:40rem;margin:12px auto 0;opacity:.75">Browse the catalogue and compare listed strengths and prices.</p></header><div class="product-catalogue-module__-GEO3G__grid">{cards}</div></div></section>'''
 
     # Insert before footer if possible
     if 'id="nextgen-main"' in shop:

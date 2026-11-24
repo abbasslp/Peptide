@@ -3,7 +3,7 @@ import { buildPageMetadata } from "../../lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Your Cart",
-  description: "Review your DRS Peptide basket before continuing on WhatsApp.",
+  description: "Review your DRS Peptide basket before placing your order.",
   path: "/cart",
   noIndex: true,
 });

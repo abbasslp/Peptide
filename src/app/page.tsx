@@ -13,7 +13,7 @@ import {
 export const metadata: Metadata = buildPageMetadata({
   title: "Buy Peptides in Canada | CAD Prices & Cool Shipping",
   description:
-    "DRS Peptide ships peptide pens across Canada. Browse Retatrutide, Tesamorelin, GHK-Cu and more with clear CAD pricing, then checkout on WhatsApp.",
+    "Buy peptide pens in Canada from DRS Peptide — published CAD prices, ready-to-use pens, cool-packed FedEx shipping, and WhatsApp order support.",
   path: "/",
   keywords: SITE_KEYWORDS,
   image: "/media/hero-v2.webp",

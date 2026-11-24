@@ -25,6 +25,6 @@ Do **not** re-run the rebrand script on already-converted content (prices would 
 
 ## Notes
 
-- Certificate PDF links open the original host when local files are missing
+- The `/coa` route currently redirects to the homepage
 - Product vial images under `/assets/nextgen/` are reference art; replace with Dr Peptide photography when ready
 - Layout/CSS still follows the mirrored visual system — treat as temporary scaffolding, not a publishable clone of another brand’s IP

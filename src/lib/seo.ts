@@ -8,6 +8,7 @@ import {
   WHATSAPP_NUMBER,
 } from "./site";
 import catalog from "../data/catalog.json";
+import { CANADA_CLUSTER } from "../data/seo-cluster-canada";
 
 export { SITE_URL };
 
@@ -21,9 +22,9 @@ export const PRODUCT_SEO: Record<
   { title: string; description: string; keywords: string[] }
 > = {
   retatrutide: {
-    title: "Buy Retatrutide in Canada | 30mg & 40mg Pens",
+    title: "Buy Retatrutide in Canada | 30mg & 40mg Peptide Pen",
     description:
-      "Order Retatrutide peptide pens in Canada (30mg or 40mg). Priced in CAD, cool-packed shipping, and WhatsApp checkout with DRS Peptide.",
+      "Buy Retatrutide pens in Canada with published CAD prices. 30 mg and 40 mg listings, cool-packed shipping, and WhatsApp order confirmation.",
     keywords: [
       "retatrutide canada",
       "buy retatrutide canada",
@@ -35,43 +36,43 @@ export const PRODUCT_SEO: Record<
   "aod-9604": {
     title: "Buy AOD 9604 in Canada | 20mg Peptide Pen",
     description:
-      "Shop AOD 9604 20mg peptide pens in Canada. CAD pricing, discreet cool shipping, and order confirmation on WhatsApp.",
+      "AOD 9604 20mg pens often discussed for body-composition protocols. CAD pricing and cool-packed shipping from DRS Peptide.",
     keywords: ["aod 9604 canada", "buy aod 9604", "aod9604 peptide"],
   },
   tesamorelin: {
     title: "Buy Tesamorelin in Canada | 20mg Peptide Pen",
     description:
-      "Order Tesamorelin 20mg in Canada from DRS Peptide. Clear CAD prices, cool-packed delivery, WhatsApp ordering.",
+      "Tesamorelin 20mg GHRH-analogue pens for clinician-guided body-composition discussions. Clear CAD prices and cool packing.",
     keywords: ["tesamorelin canada", "buy tesamorelin canada"],
   },
   "mots-c": {
     title: "Buy MOTS-C in Canada | 30mg Peptide Pen",
     description:
-      "MOTS-C 30mg peptide pens shipped across Canada. CAD pricing and simple WhatsApp checkout with DRS Peptide.",
+      "MOTS-C 30mg mitochondrial peptide pens for metabolic-performance discussions. CAD pricing and cool shipping.",
     keywords: ["mots-c canada", "mots c peptide canada"],
   },
   "nad-plus": {
     title: "Buy NAD+ in Canada | 1000mg Peptide Pen",
     description:
-      "NAD+ 1000mg pens available in Canada. Published CAD prices, cool transit packing, order via WhatsApp.",
+      "NAD+ 1000mg pens commonly discussed for cellular-energy and recovery protocols. Published CAD prices, cool transit packing.",
     keywords: ["nad+ canada", "buy nad plus canada", "nad peptide"],
   },
   "cjc-ipamorelin": {
     title: "Buy CJC + Ipamorelin in Canada | Peptide Blend",
     description:
-      "CJC (DAC) 10mg + Ipamorelin 10mg blend for Canada. CAD pricing and WhatsApp order confirmation.",
+      "CJC (DAC) 10mg + Ipamorelin 10mg blend for recovery and GH-pathway discussions. Clear CAD pricing from DRS Peptide.",
     keywords: ["cjc ipamorelin canada", "cjc dac canada"],
   },
   glow: {
     title: "Buy GLOW Peptide Blend in Canada | BPC + GHK-Cu + TB-500",
     description:
-      "GLOW blend (BPC-157, GHK-Cu, TB-500) available in Canada. CAD prices, cool shipping, WhatsApp checkout.",
+      "GLOW blend (BPC-157, GHK-Cu, TB-500) for recovery and tissue-support discussions. CAD prices and cool shipping.",
     keywords: ["glow peptide canada", "bpc 157 ghk tb500 canada"],
   },
   "ghk-cu": {
     title: "Buy GHK-Cu in Canada | 100mg Peptide Pen",
     description:
-      "GHK-Cu 100mg peptide pens in Canada. Transparent CAD pricing and discreet cool-packed shipping.",
+      "GHK-Cu 100mg copper-peptide pens for skin-appearance discussions. Transparent CAD pricing and cool-packed shipping.",
     keywords: ["ghk-cu canada", "buy ghk cu canada", "copper peptide canada"],
   },
 };
@@ -246,32 +247,36 @@ export const HOME_FAQS = [
   {
     question: "Are the pens shipped cold in Canada?",
     answer:
-      "Yes. Each pen holds a ready-to-use solution, so Canadian orders are packed to stay cool in transit. Refrigerate at 2–8 °C as soon as the package arrives.",
+      "Yes. Each pen holds a ready-to-use solution, so Canadian orders are packed to stay cool in transit. Refrigerate at 2–8 °C as soon as the package arrives. See our Shipping Canada guide for dispatch and FedEx timing.",
   },
   {
     question: "How long does shipping take in Canada?",
     answer:
-      "Most confirmed WhatsApp orders are dispatched within 36 hours and usually arrive within about 2 business days across Canada with FedEx. Timing is an estimate, not a guarantee.",
+      "Most confirmed orders are dispatched within 36 hours and usually arrive within about 2 business days across Canada with FedEx. Timing is an estimate, not a guarantee.",
   },
   {
     question: "Do I need an account to order?",
     answer:
-      "No. Build your basket on the site and continue on WhatsApp. Availability, final total, shipping and payment are confirmed in the chat. Card details are not taken on the website.",
+      "No. Build your basket on the site and send your order. Availability, final total, shipping and payment are confirmed with the team. Card details are not taken on the website.",
   },
   {
     question: "Are prices shown in CAD?",
     answer:
-      "Yes. Canadian shoppers see published prices in CAD. South African shoppers can switch to ZAR. Shipping and taxes are confirmed on WhatsApp before payment.",
+      "Yes. Canadian shoppers see published prices in CAD. South African shoppers can switch to ZAR. Shipping and taxes are confirmed before payment.",
+  },
+  {
+    question: "Can I buy Retatrutide in Canada from DRS Peptide?",
+    answer:
+      "Yes. Retatrutide pens are listed in the catalogue with CAD pricing. Open the Retatrutide product page to compare strengths, then confirm stock and shipping with the team.",
   },
 ];
 
 export const SITE_KEYWORDS = [
-  "peptides canada",
-  "buy peptides canada",
-  "retatrutide canada",
-  "peptide pens canada",
+  CANADA_CLUSTER.hub.primary,
+  ...CANADA_CLUSTER.hub.secondary,
   "DRS Peptide",
-  "CAD peptides",
+  "peptide catalogue canada",
   "tesamorelin canada",
   "ghk-cu canada",
+  "peptide shipping canada",
 ];
