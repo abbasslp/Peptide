@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent } from "react";
+import { usePathname } from "next/navigation";
 import { hasAccessOk, markAccessOk } from "../lib/leads-ui";
 
 /**
@@ -8,38 +9,64 @@ import { hasAccessOk, markAccessOk } from "../lib/leads-ui";
  * Blocks browsing until accepted; stored once in localStorage.
  */
 export function AgeTermsGate() {
-  const [open, setOpen] = useState(false);
+  const [declined, setDeclined] = useState(false);
+  const dialogRef = useRef<HTMLDivElement>(null);
   const [ageOk, setAgeOk] = useState(false);
   const [termsOk, setTermsOk] = useState(false);
   const [error, setError] = useState("");
   const titleId = useId();
+  const pathname = usePathname();
+  const policyPage = pathname === "/legal/terms-conditions" || pathname === "/legal/privacy-policy";
+
+  useLayoutEffect(() => {
+    document.documentElement.toggleAttribute("data-access-policy", policyPage);
+  }, [policyPage]);
 
   useEffect(() => {
-    if (hasAccessOk()) return;
-    setOpen(true);
-  }, []);
+    if (hasAccessOk()) {
+      document.documentElement.setAttribute("data-access-confirmed", "");
+      return;
+    }
+    if (!policyPage) dialogRef.current?.focus();
+  }, [policyPage]);
 
   useEffect(() => {
-    document.documentElement.toggleAttribute("data-access-open", open);
-    const page = document.querySelector<HTMLElement>(".nextgen-root");
-    page?.toggleAttribute("inert", open);
-    return () => {
-      document.documentElement.removeAttribute("data-access-open");
-      page?.removeAttribute("inert");
-    };
-  }, [open]);
+    if (declined) dialogRef.current?.focus();
+  }, [declined]);
+
+  function handleKeys(event: KeyboardEvent<HTMLDivElement>) {
+    if (event.key === "Escape" && !declined) {
+      event.preventDefault();
+      setDeclined(true);
+      return;
+    }
+    if (event.key !== "Tab") return;
+    const controls = [...event.currentTarget.querySelectorAll<HTMLElement>("input, button, a[href]")];
+    const first = controls[0];
+    const last = controls.at(-1);
+    const active = document.activeElement;
+    if (controls.length && (active === event.currentTarget || (event.shiftKey ? active === first : active === last))) {
+      event.preventDefault();
+      (event.shiftKey ? last : first)?.focus();
+    }
+  }
 
   const enter = () => {
     if (!ageOk || !termsOk) {
       setError("Please confirm both boxes to continue.");
       return;
     }
+    document.documentElement.setAttribute("data-access-confirmed", "");
     markAccessOk();
-    setOpen(false);
+    requestAnimationFrame(() => {
+      const target = document.querySelector<HTMLElement>("main");
+      if (target) {
+        if (!target.hasAttribute("tabindex")) target.tabIndex = -1;
+        target.focus();
+      }
+    });
     setError("");
   };
-
-  if (!open) return null;
 
   return (
     <div
@@ -47,6 +74,9 @@ export function AgeTermsGate() {
       role="dialog"
       aria-modal="true"
       aria-labelledby={titleId}
+      tabIndex={-1}
+      ref={dialogRef}
+      onKeyDown={handleKeys}
     >
       <div className="drs-access-gate__shade" aria-hidden="true" />
       <div className="drs-access-gate__panel">
@@ -56,6 +86,14 @@ export function AgeTermsGate() {
           src="/assets/logo/drs-logo-white.svg"
           alt="DRS Peptide"
         />
+        {declined ? <>
+          <h2 id={titleId} className="drs-access-gate__title">Site access declined</h2>
+          <p className="drs-access-gate__lede">You haven’t accepted the terms. You can close this tab or return to the access options.</p>
+          <button type="button" className="drs-access-gate__enter" onClick={() => {
+            setDeclined(false);
+            requestAnimationFrame(() => dialogRef.current?.focus());
+          }}>Back to access options</button>
+        </> : <>
         <p className="drs-access-gate__eyebrow">Before you browse</p>
         <h2 id={titleId} className="drs-access-gate__title">
           Confirm you’re 19+ and okay with our terms
@@ -99,11 +137,18 @@ export function AgeTermsGate() {
           </span>
         </label>
 
-        {error ? <p className="drs-access-gate__error">{error}</p> : null}
+        {error ? <p role="alert" className="drs-access-gate__error">{error}</p> : null}
 
         <button type="button" className="drs-access-gate__enter" onClick={enter}>
           Enter site
         </button>
+        <button type="button" className="drs-access-gate__decline" onClick={() => {
+          setAgeOk(false);
+          setTermsOk(false);
+          setError("");
+          setDeclined(true);
+        }}>Decline and leave</button>
+        </>}
       </div>
     </div>
   );

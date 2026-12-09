@@ -3,6 +3,7 @@
 import { useEffect, useLayoutEffect } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import catalog from "../data/catalog.json";
+import { canOrderItems, canOrderProduct, ORDER_UNAVAILABLE } from "../lib/order-availability";
 import {
   REGION_EVENT,
   REGION_OPEN_EVENT,
@@ -84,6 +85,7 @@ function buildWhatsAppMessage(items: CartItem[]) {
 function applyRegionPrices(scope: ParentNode = document) {
   const region = currentRegion();
   const { currency, country } = REGIONS[region];
+  scope.querySelectorAll<HTMLButtonElement>("button[data-order-product]").forEach((btn) => updateOrderButton(btn, btn.dataset.orderProduct));
   scope.querySelectorAll<HTMLElement>("[data-cad]").forEach((el) => {
     const cad = Number(el.dataset.cad);
     if (!Number.isFinite(cad)) return;
@@ -280,7 +282,8 @@ function renderMiniCart(root: ParentNode) {
 
   const region = currentRegion();
   const total = orderTotal(items, region);
-  const message = buildWhatsAppMessage(items);
+  const orderable = canOrderItems(items, region);
+  const message = orderable ? buildWhatsAppMessage(items) : "";
   const checkout = whatsappUrl(message);
   const tooLong = checkout.length > WHATSAPP_MAX_URL_LENGTH;
   list.innerHTML =
@@ -305,11 +308,11 @@ function renderMiniCart(root: ParentNode) {
       </div>`,
       )
       .join("") +
-    `<div style="font-weight:800;font-size:18px;padding-top:8px;display:flex;justify-content:space-between"><span>Total</span><span>${formatMoney(total, region)}</span></div>
-     <p style="margin:4px 0 0;opacity:.65;font-size:12px">Shipping to ${REGIONS[region].country} · priced in ${REGIONS[region].currency} · shipping confirmed with the team (${WHATSAPP_DISPLAY})</p>
+    `<div style="font-weight:800;font-size:18px;padding-top:8px;display:flex;justify-content:space-between"><span>Subtotal</span><span>${formatMoney(total, region)}</span></div>
+     <p style="margin:4px 0 0;opacity:.65;font-size:12px">Shipping to ${REGIONS[region].country} · priced in ${REGIONS[region].currency} · shipping and taxes confirmed before payment with the team (${WHATSAPP_DISPLAY})</p>
      <div style="display:grid;gap:8px;margin-top:10px">
        ${
-         tooLong
+         !orderable ? `<p role="status">${ORDER_UNAVAILABLE}</p>` : tooLong
            ? `<button type="button" data-ng-copy-order style="border:0;border-radius:999px;padding:12px 16px;background:#1e4878;color:#fff;font-weight:700;cursor:pointer">Copy order message</button>
               <a href="${whatsappUrl()}" target="_blank" rel="noreferrer" style="display:block;text-align:center;padding:12px 16px;border-radius:999px;border:1px solid #1e4878;color:#1e4878;font-weight:700;text-decoration:none">Open WhatsApp</a>`
            : `<a href="${checkout}" target="_blank" rel="noreferrer" data-testid="checkout-whatsapp" style="display:block;text-align:center;padding:12px 16px;border-radius:999px;background:#1e4878;color:#fff;font-weight:700;text-decoration:none">Continue to order</a>`
@@ -552,7 +555,7 @@ function addProductToCart(
       );
     }
   }
-  if (!product) return null;
+  if (!product || !canOrderProduct(product.slug, currentRegion())) return null;
   const offer =
     (offerName && findOffer(product, offerName)) ||
     findOffer(product, parsed.strength) ||
@@ -590,10 +593,32 @@ function addProductToCart(
   return cart;
 }
 
+function updateOrderButton(btn: HTMLButtonElement, slug?: string) {
+  if (slug) btn.dataset.orderProduct = slug;
+  const refresh = () => {
+    const available = !!slug && canOrderProduct(slug, currentRegion());
+    btn.disabled = !available;
+    btn.classList.toggle("drs-order-unavailable", !available);
+    if (!available) btn.setAttribute("aria-label", ORDER_UNAVAILABLE);
+    else if (btn.getAttribute("aria-label") === ORDER_UNAVAILABLE) btn.removeAttribute("aria-label");
+    let notice = btn.nextElementSibling;
+    if (!notice?.matches("[data-order-notice]")) {
+      notice = document.createElement("small");
+      notice.setAttribute("data-order-notice", "");
+      notice.textContent = ORDER_UNAVAILABLE;
+      btn.after(notice);
+    }
+    (notice as HTMLElement).hidden = available;
+  };
+  refresh();
+}
+
 function wireAddToCart(root: ParentNode, pathname: string) {
   root.querySelectorAll<HTMLButtonElement>("button").forEach((btn) => {
     if (!isAddToCartButton(btn) || btn.dataset.ngCartWired) return;
     btn.dataset.ngCartWired = "1";
+    const slug = btn.closest<HTMLElement>("[data-slug]")?.dataset.slug ?? productFromPath(pathname)?.slug;
+    updateOrderButton(btn, slug);
     btn.addEventListener("click", (e) => {
       e.preventDefault();
       e.stopPropagation();
@@ -670,7 +695,8 @@ function wireDrawers(root: ParentNode) {
         syncCartBadges(root);
         renderMiniCart(root);
       }
-      if (!items.length) {
+      if (!canOrderItems(items, currentRegion())) {
+        renderMiniCart(root);
         openDialog(cartDialog);
         return;
       }
@@ -879,6 +905,8 @@ function wireProductPurchase(root: ParentNode) {
     const addBtn = buy.querySelector<HTMLButtonElement>("[data-drs-add]");
     const orderBtn = buy.querySelector<HTMLButtonElement>("[data-drs-order]");
     const sticky = document.querySelector<HTMLElement>("[data-drs-sticky]");
+    const proxy = sticky?.querySelector<HTMLButtonElement>("[data-drs-add-proxy]");
+    [addBtn, orderBtn, proxy].forEach((btn) => { if (btn) updateOrderButton(btn, product.slug); });
 
     const checked = options.find((b) => b.getAttribute("aria-checked") === "true");
     let offer = product.offers.find((o) => o.name === checked?.dataset.drsOffer) ?? product.offers[0];
@@ -933,6 +961,7 @@ function wireProductPurchase(root: ParentNode) {
     });
 
     const add = () => {
+      if (!canOrderProduct(product.slug, currentRegion())) return;
       const cart = readCart();
       const existing = cart.find((i) => i.slug === product.slug && i.strength === offer.name);
       if (existing) existing.qty += qty;
@@ -953,6 +982,7 @@ function wireProductPurchase(root: ParentNode) {
     addBtn?.addEventListener("click", add);
     sticky?.querySelector<HTMLButtonElement>("[data-drs-add-proxy]")?.addEventListener("click", add);
     orderBtn?.addEventListener("click", () => {
+      if (!canOrderProduct(product.slug, currentRegion())) return;
       const checkoutItem = {
         slug: product.slug,
         name: product.name,

@@ -1,3 +1,4 @@
+import { canOrderProduct } from "./order-availability";
 import type { Metadata } from "next";
 import {
   CONTACT_EMAIL,
@@ -174,7 +175,7 @@ export function productJsonLd(slug: string) {
   const seo = PRODUCT_SEO[slug];
   if (!product) return null;
 
-  const offers = (product.offers || []).map((offer) => ({
+  const offers = (canOrderProduct(slug, "CA") ? product.offers || [] : []).map((offer) => ({
     "@type": "Offer",
     name: offer.name,
     price: offer.price,
@@ -200,7 +201,9 @@ export function productJsonLd(slug: string) {
     brand: { "@type": "Brand", name: SITE_NAME },
     category: product.group || "Peptides",
     offers:
-      offers.length === 1
+      offers.length === 0
+        ? undefined
+        : offers.length === 1
         ? offers[0]
         : {
             "@type": "AggregateOffer",

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { MirroredPage } from "../../../components/MirroredPage";
+import { canOrderProduct } from "../../../lib/order-availability";
 import { JsonLd } from "../../../components/JsonLd";
 import {
   getPageHtml,
@@ -29,13 +30,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return { title: slug };
   }
 
+  const orderable = canOrderProduct(slug, "CA");
   return buildPageMetadata({
-    title: seo?.title || `Buy ${product.name} in Canada`,
-    description:
-      seo?.description ||
-      `${product.description} Available in Canada with CAD pricing from DRS Peptide.`,
+    title: orderable ? seo?.title || `Buy ${product.name} in Canada` : `${product.name} | Catalogue`,
+    description: orderable
+      ? seo?.description || `${product.description} See the catalogue for details.`
+      : `${product.name} is listed for catalogue reference. Not currently available for purchase in Canada.`,
     path: `/product/${slug}`,
-    keywords: seo?.keywords,
+    keywords: orderable ? seo?.keywords : undefined,
     image: product.labelImage || product.image,
   });
 }

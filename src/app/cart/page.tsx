@@ -1,5 +1,6 @@
 "use client";
 
+import { canOrderItems, ORDER_UNAVAILABLE } from "../../lib/order-availability";
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
@@ -67,13 +68,15 @@ export default function CartPage() {
     };
   }, []);
 
+  const orderable = canOrderItems(items, region);
   const startCheckout = () => {
+    if (!orderable) return;
     notifyCheckout(items);
   };
 
   const total = useMemo(() => orderTotal(items, region), [items, region]);
   const count = useMemo(() => items.reduce((n, i) => n + i.qty, 0), [items]);
-  const message = useMemo(() => buildOrderMessage(items, region), [items, region]);
+  const message = useMemo(() => orderable ? buildOrderMessage(items, region) : "", [items, region, orderable]);
   const checkout = whatsappUrl(message);
   const tooLong = checkout.length > WHATSAPP_MAX_URL_LENGTH;
 
@@ -97,6 +100,7 @@ export default function CartPage() {
   };
 
   const copyMessage = async () => {
+    if (!orderable) return;
     await navigator.clipboard.writeText(message);
     alert("Order message copied. Paste it into WhatsApp.");
   };
@@ -205,10 +209,14 @@ export default function CartPage() {
               <span>{formatMoney(total, region)}</span>
             </div>
             <p className="mt-2 text-sm opacity-65">
-              Final shipping and taxes are confirmed with the team (
+              Listed subtotal does not include shipping or taxes. Where ordering is available, the team confirms all charges before payment (
               {WHATSAPP_DISPLAY}).
             </p>
-            {tooLong ? (
+            <p className="text-sm">
+              Shipment protection is optional. Lost or damaged parcels may not be eligible for reimbursement or replacement without it. Report warm parcels within 48 hours for review.
+              {" "}<Link href="/legal/shipping-policy">Shipping and protection policy</Link>
+            </p>
+            {!orderable ? <p role="status">{ORDER_UNAVAILABLE} Remove unavailable items to continue.</p> : tooLong ? (
               <div className="mt-4 flex flex-col gap-3">
                 <p className="m-0 text-sm">
                   Message is long. Copy it, open WhatsApp, then paste.
