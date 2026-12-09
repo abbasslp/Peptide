@@ -3,9 +3,9 @@ export const SITE_URL = "https://www.drspeptide.com";
 
 export const WHATSAPP_NUMBER = "14162789419";
 export const WHATSAPP_DISPLAY = "+1 (416) 278 9419";
-export const WHATSAPP_MAX_URL_LENGTH = 2000;
 
-export const CONTACT_EMAIL = "dr.peptidecanada@gmail.com";
+/** Google Workspace inbox: site contact address and where online orders are sent. */
+export const CONTACT_EMAIL = "info@drspeptide.com";
 export const SUPPORT_HOURS = "24/7";
 
 /** Approximate USD→CAD conversion used when porting mirrored catalogue prices. */
@@ -92,7 +92,7 @@ export function formatPrice(amount: number, region: Region) {
   return `${REGIONS[region].symbol}${formatAmount(amount, region)}`;
 }
 
-/** "CA$340.00" / "R4,420" — unambiguous, for the cart and WhatsApp message. */
+/** "CA$340.00" / "R4,420" — unambiguous, for the cart and order emails. */
 export function formatMoney(amount: number, region: Region) {
   return region === "CA" ? `CA$${formatAmount(amount, region)}` : formatPrice(amount, region);
 }
@@ -119,6 +119,12 @@ export function buildOrderMessage(items: OrderLine[], region: Region) {
   );
   lines.push("Thank you.");
   return lines.join("\n");
+}
+
+/** Fallback when /api/order can't be reached: opens the visitor's mail app with the order filled in. */
+export function orderMailtoUrl(body: string) {
+  const subject = `Order request from ${SITE_NAME}`;
+  return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
 export function whatsappUrl(text?: string, number = WHATSAPP_NUMBER) {

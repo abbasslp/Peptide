@@ -552,10 +552,10 @@
   align-items: center;
   gap: 10px;
   min-height: 52px;
-  border: 1.5px solid color-mix(in srgb, #25d366 45%, transparent);
+  border: 1.5px solid var(--pdp-btn);
   border-radius: 14px;
-  background: color-mix(in srgb, #25d366 8%, #fff);
-  color: var(--pdp-wa);
+  background: #fff;
+  color: var(--pdp-btn);
   font-family: var(--pdp-display);
   font-size: 15px;
   font-weight: 700;
@@ -564,7 +564,7 @@
 }
 
 .drs-buy__order:hover {
-  background: color-mix(in srgb, #25d366 16%, #fff);
+  background: color-mix(in srgb, var(--pdp-btn) 8%, #fff);
 }
 
 .drs-buy__note {

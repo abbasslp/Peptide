@@ -7,16 +7,12 @@ import {
   REGION_EVENT,
   REGION_OPEN_EVENT,
   REGIONS,
-  WHATSAPP_DISPLAY,
-  WHATSAPP_MAX_URL_LENGTH,
-  buildOrderMessage,
   currentRegion,
   formatAmount,
   formatMoney,
   formatPrice,
   localPrice,
   orderTotal,
-  whatsappUrl,
 } from "../lib/site";
 import {
   notifyAddToCart,
@@ -52,10 +48,15 @@ const products = catalog as Product[];
 function readCart(): CartItem[] {
   try {
     const items: CartItem[] = JSON.parse(localStorage.getItem(CART_KEY) || "[]");
-    return items.map((item) => ({
-      ...item,
-      image: products.find((p) => p.slug === item.slug)?.image ?? item.image,
-    }));
+    return items.map((item) => {
+      const product = products.find((p) => p.slug === item.slug);
+      return {
+        ...item,
+        image: product?.image ?? item.image,
+        // Show today's catalogue price even if the basket was saved before a price change.
+        price: product?.offers.find((o) => o.name === item.strength)?.price ?? item.price,
+      };
+    });
   } catch {
     return [];
   }
@@ -72,8 +73,12 @@ function money(cad: number, qty = 1) {
   return formatMoney(localPrice(cad, region) * qty, region);
 }
 
-function buildWhatsAppMessage(items: CartItem[]) {
-  return buildOrderMessage(items, currentRegion());
+const CHECKOUT_PATH = "/cart#checkout";
+/** Wiring helpers have no router; NgRuntime listens for this and calls router.push. */
+const NAVIGATE_EVENT = "drspeptide-navigate";
+
+function goToCheckout() {
+  window.dispatchEvent(new CustomEvent<string>(NAVIGATE_EVENT, { detail: CHECKOUT_PATH }));
 }
 
 /**
@@ -280,9 +285,6 @@ function renderMiniCart(root: ParentNode) {
 
   const region = currentRegion();
   const total = orderTotal(items, region);
-  const message = buildWhatsAppMessage(items);
-  const checkout = whatsappUrl(message);
-  const tooLong = checkout.length > WHATSAPP_MAX_URL_LENGTH;
   list.innerHTML =
     items
       .map(
@@ -306,14 +308,9 @@ function renderMiniCart(root: ParentNode) {
       )
       .join("") +
     `<div style="font-weight:800;font-size:18px;padding-top:8px;display:flex;justify-content:space-between"><span>Total</span><span>${formatMoney(total, region)}</span></div>
-     <p style="margin:4px 0 0;opacity:.65;font-size:12px">Shipping to ${REGIONS[region].country} · priced in ${REGIONS[region].currency} · shipping confirmed with the team (${WHATSAPP_DISPLAY})</p>
+     <p style="margin:4px 0 0;color:#4a6178;font-size:12px">Shipping to ${REGIONS[region].country} · priced in ${REGIONS[region].currency} · shipping and taxes confirmed by email before you pay</p>
      <div style="display:grid;gap:8px;margin-top:10px">
-       ${
-         tooLong
-           ? `<button type="button" data-ng-copy-order style="border:0;border-radius:999px;padding:12px 16px;background:#1e4878;color:#fff;font-weight:700;cursor:pointer">Copy order message</button>
-              <a href="${whatsappUrl()}" target="_blank" rel="noreferrer" style="display:block;text-align:center;padding:12px 16px;border-radius:999px;border:1px solid #1e4878;color:#1e4878;font-weight:700;text-decoration:none">Open WhatsApp</a>`
-           : `<a href="${checkout}" target="_blank" rel="noreferrer" data-testid="checkout-whatsapp" style="display:block;text-align:center;padding:12px 16px;border-radius:999px;background:#1e4878;color:#fff;font-weight:700;text-decoration:none">Continue to order</a>`
-       }
+       <a href="${CHECKOUT_PATH}" data-ng-keep-hash data-testid="checkout-email" style="display:block;text-align:center;padding:12px 16px;border-radius:999px;background:#1e4878;color:#fff;font-weight:700;text-decoration:none">Continue to checkout</a>
        <a href="/cart" data-ng-search-link style="display:block;text-align:center;padding:10px 16px;border-radius:999px;border:1px solid #d9e6ee;color:#1e4878;font-weight:700;text-decoration:none">View cart</a>
      </div>`;
 
@@ -350,23 +347,8 @@ function renderMiniCart(root: ParentNode) {
       refresh();
     });
   });
-  list.querySelectorAll<HTMLButtonElement>("[data-ng-copy-order]").forEach((btn) => {
-    btn.addEventListener("click", async () => {
-      notifyCheckout(items);
-      await navigator.clipboard.writeText(message);
-      alert("Order message copied. Paste it into WhatsApp.");
-    });
-  });
-  list.querySelectorAll<HTMLAnchorElement>('[data-testid="checkout-whatsapp"]').forEach((link) => {
+  list.querySelectorAll<HTMLAnchorElement>('[data-testid="checkout-email"]').forEach((link) => {
     if (link.dataset.ngNotifyWired) return;
-    link.dataset.ngNotifyWired = "1";
-    link.addEventListener("click", () => {
-      notifyCheckout(items);
-    });
-  });
-  // "Open WhatsApp" fallback after copy — still a checkout intent
-  list.querySelectorAll<HTMLAnchorElement>('a[href^="https://wa.me/"]').forEach((link) => {
-    if (link.dataset.testid === "checkout-whatsapp" || link.dataset.ngNotifyWired) return;
     link.dataset.ngNotifyWired = "1";
     link.addEventListener("click", () => {
       notifyCheckout(items);
@@ -675,16 +657,7 @@ function wireDrawers(root: ParentNode) {
         return;
       }
       notifyCheckout(items);
-      const message = buildWhatsAppMessage(items);
-      const url = whatsappUrl(message);
-      if (url.length > WHATSAPP_MAX_URL_LENGTH) {
-        void navigator.clipboard.writeText(message).then(() => {
-          alert("Order message copied. Opening WhatsApp — paste the message there.");
-          window.open(whatsappUrl(), "_blank", "noopener,noreferrer");
-        });
-        return;
-      }
-      window.open(url, "_blank", "noopener,noreferrer");
+      goToCheckout();
     });
   });
 
@@ -952,17 +925,15 @@ function wireProductPurchase(root: ParentNode) {
 
     addBtn?.addEventListener("click", add);
     sticky?.querySelector<HTMLButtonElement>("[data-drs-add-proxy]")?.addEventListener("click", add);
+    // "Order now": put this selection in the basket (without doubling it) and go to checkout.
     orderBtn?.addEventListener("click", () => {
-      const checkoutItem = {
-        slug: product.slug,
-        name: product.name,
-        strength: offer.name,
-        price: offer.price,
-        qty,
-      };
-      notifyCheckout([checkoutItem]);
-      const message = buildWhatsAppMessage([checkoutItem]);
-      window.open(whatsappUrl(message), "_blank", "noopener,noreferrer");
+      const cart = readCart();
+      const existing = cart.find((i) => i.slug === product.slug && i.strength === offer.name);
+      if (existing) existing.qty = Math.max(existing.qty, qty);
+      else cart.push({ slug: product.slug, name: product.name, strength: offer.name, price: offer.price, qty, image: product.image });
+      writeCart(cart);
+      notifyCheckout(cart);
+      goToCheckout();
     });
 
     if (sticky && addBtn && "IntersectionObserver" in window) {
@@ -1465,16 +1436,24 @@ export function NgRuntime({ children }: { children: React.ReactNode }) {
       event.preventDefault();
       // Drop orphan hashes (e.g. #catalogue). Let Next scroll the destination
       // page — do not scroll the current page on click (that jump feels wrong).
-      const path = href.split("#")[0] || href;
+      // Links marked data-ng-keep-hash (checkout) keep theirs: the target page scrolls itself.
+      const path = anchor.hasAttribute("data-ng-keep-hash") ? href : href.split("#")[0] || href;
       router.push(path);
     };
     document.addEventListener("click", onClick);
+
+    const onNavigate = (event: Event) => {
+      const path = (event as CustomEvent<string>).detail;
+      if (path) router.push(path);
+    };
+    window.addEventListener(NAVIGATE_EVENT, onNavigate);
 
     return () => {
       unwireHeroVideos();
       window.removeEventListener("drspeptide-cart", onCart);
       window.removeEventListener(REGION_EVENT, onRegion);
       document.removeEventListener("click", onClick);
+      window.removeEventListener(NAVIGATE_EVENT, onNavigate);
     };
   }, [pathname, router]);
 

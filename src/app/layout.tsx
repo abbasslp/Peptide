@@ -109,7 +109,7 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: REGION_BOOT_SCRIPT }} />
         <link rel="stylesheet" href="/styles/ngpeptide.css?v=4" />
         <link rel="stylesheet" href="/styles/dispatch-whatsapp.css?v=2" />
-        <link rel="stylesheet" href="/styles/pdp-drs.css?v=14" />
+        <link rel="stylesheet" href="/styles/pdp-drs.css?v=15" />
         <link rel="stylesheet" href="/styles/web-match.css?v=100" />
         <link rel="stylesheet" href="/styles/region.css?v=11" />
         <JsonLd data={[organizationJsonLd(), websiteJsonLd()]} />

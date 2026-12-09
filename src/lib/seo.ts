@@ -24,7 +24,7 @@ export const PRODUCT_SEO: Record<
   retatrutide: {
     title: "Buy Retatrutide in Canada | 30mg & 40mg Peptide Pen",
     description:
-      "Buy Retatrutide pens in Canada with published CAD prices. 30 mg and 40 mg listings, cool-packed shipping, and WhatsApp order confirmation.",
+      "Buy Retatrutide pens in Canada with published CAD prices. 30 mg and 40 mg listings, cool-packed shipping, and order confirmation by email.",
     keywords: [
       "retatrutide canada",
       "buy retatrutide canada",

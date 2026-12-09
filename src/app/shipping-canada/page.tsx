@@ -17,7 +17,7 @@ const FAQS = [
   {
     question: "How fast is dispatch for Canada orders?",
     answer:
-      "Most orders are processed and dispatched within about 36 hours after WhatsApp confirmation. Stock limits or backorders can take longer; the team confirms before payment.",
+      "Most orders are processed and dispatched within about 36 hours after email confirmation. Stock limits or backorders can take longer; the team confirms before payment.",
   },
   {
     question: "Do you ship peptides outside Canada?",

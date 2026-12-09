@@ -27,7 +27,7 @@ export function ConsultForm() {
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [goal, setGoal] = useState<(typeof GOALS)[number]["id"] | "">("");
-  const [contact, setContact] = useState<"whatsapp" | "email">("whatsapp");
+  const [contact, setContact] = useState<"whatsapp" | "email">("email");
   const [note, setNote] = useState("");
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState("");
@@ -70,7 +70,7 @@ export function ConsultForm() {
       setPhone("");
       setGoal("");
       setNote("");
-      setContact("whatsapp");
+      setContact("email");
     } catch {
       setStatus("error");
       setError("Network error. Try again.");
@@ -82,7 +82,7 @@ export function ConsultForm() {
       <div className="drs-consult__success" role="status">
         <p className="drs-consult__success-title">Request sent</p>
         <p className="drs-consult__success-lede">
-          Thanks — our team will follow up on WhatsApp or email shortly.
+          Thanks — our team will follow up by email or WhatsApp shortly.
         </p>
         <button
           type="button"
@@ -170,22 +170,22 @@ export function ConsultForm() {
           <button
             type="button"
             className="drs-consult__chip"
-            data-active={contact === "whatsapp" ? "true" : "false"}
-            aria-pressed={contact === "whatsapp"}
-            onClick={() => setContact("whatsapp")}
-            disabled={status === "loading"}
-          >
-            WhatsApp
-          </button>
-          <button
-            type="button"
-            className="drs-consult__chip"
             data-active={contact === "email" ? "true" : "false"}
             aria-pressed={contact === "email"}
             onClick={() => setContact("email")}
             disabled={status === "loading"}
           >
             Email
+          </button>
+          <button
+            type="button"
+            className="drs-consult__chip"
+            data-active={contact === "whatsapp" ? "true" : "false"}
+            aria-pressed={contact === "whatsapp"}
+            onClick={() => setContact("whatsapp")}
+            disabled={status === "loading"}
+          >
+            WhatsApp
           </button>
         </div>
       </fieldset>
