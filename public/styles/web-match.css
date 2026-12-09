@@ -2534,7 +2534,14 @@ dialog.nextgen-mobile-menu-module__IkMwlW__panel::backdrop {
 }
 
 /* ——— Soft age / terms entrance gate ——— */
-html[data-access-open] body {
+html:not([data-access-confirmed]):not([data-access-policy]) .drs-age-gated-content {
+  visibility: hidden;
+  pointer-events: none;
+  content-visibility: hidden;
+}
+html[data-access-confirmed] .drs-access-gate,
+html[data-access-policy] .drs-access-gate { display: none; }
+html:not([data-access-confirmed]):not([data-access-policy]) body {
   overflow: hidden;
 }
 
@@ -2542,6 +2549,7 @@ html[data-access-open] body {
   position: fixed;
   inset: 0;
   z-index: 2147482500;
+  overflow: auto;
   display: grid;
   place-items: center;
   padding: 24px 16px;
@@ -2652,6 +2660,18 @@ html[data-access-open] body {
 .drs-access-gate__enter:hover {
   background: color-mix(in srgb, var(--drs-pen-navy, #1e4878) 82%, #78aee4);
 }
+
+.drs-access-gate__decline {
+  display: block;
+  margin: 12px auto 0;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  text-decoration: underline;
+}
+.drs-order-unavailable { display: none !important; }
+[data-order-notice]:not([hidden]) { display: block; margin-top: .35rem; }
 
 /* ——— Footer email signup (dismiss recovery) ——— */
 .drs-footer-signup {

@@ -4,11 +4,10 @@ import { FormEvent, useMemo, useState } from "react";
 import { REGION_KEY, type Region } from "../lib/site";
 
 const GOALS = [
-  { id: "weight", label: "Weight & body" },
-  { id: "energy", label: "Energy & drive" },
-  { id: "recovery", label: "Recovery" },
-  { id: "skin", label: "Skin support" },
-  { id: "unsure", label: "Not sure yet" },
+  { id: "catalogue", label: "Catalogue question" },
+  { id: "existing-order", label: "Existing order" },
+  { id: "shipping", label: "Shipping or returns" },
+  { id: "other", label: "Other support" },
 ] as const;
 
 type Status = "idle" | "loading" | "success" | "error";
@@ -38,7 +37,7 @@ export function ConsultForm() {
     e.preventDefault();
     if (!goal) {
       setStatus("error");
-      setError("Pick what you’re most interested in.");
+      setError("Choose a support topic.");
       return;
     }
     setStatus("loading");
@@ -140,7 +139,7 @@ export function ConsultForm() {
       </div>
 
       <fieldset className="drs-consult__fieldset">
-        <legend>What are you looking into?</legend>
+        <legend>What can we help with?</legend>
         <div className="drs-consult__chips" role="group">
           {GOALS.map((g) => (
             <button
@@ -203,7 +202,7 @@ export function ConsultForm() {
           onChange={(e) => setNote(e.target.value)}
           disabled={status === "loading"}
         />
-        <span className="drs-consult__hint">{noteLeft} characters left</span>
+        <span className="drs-consult__hint">Please do not include medical or payment details. {noteLeft} characters left</span>
       </label>
 
       {error ? <p className="drs-consult__error">{error}</p> : null}

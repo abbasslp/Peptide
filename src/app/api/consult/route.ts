@@ -4,25 +4,18 @@ import { escapeHtml, sendTelegramMessage, telegramConfigured } from "../../../li
 export const runtime = "nodejs";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const GOALS = new Set([
-  "weight",
-  "energy",
-  "recovery",
-  "skin",
-  "unsure",
-]);
 const CONTACT_PREFS = new Set(["whatsapp", "email"]);
 
 type RateBucket = { count: number; resetAt: number };
 const rateBuckets = new Map<string, RateBucket>();
 
-const GOAL_LABEL: Record<string, string> = {
-  weight: "Weight & body",
-  energy: "Energy & drive",
-  recovery: "Recovery blends",
-  skin: "Skin support",
-  unsure: "Not sure yet",
+const GOAL_LABEL: Readonly<Record<string, string>> = {
+  catalogue: "Catalogue question",
+  "existing-order": "Existing order",
+  shipping: "Shipping or returns",
+  other: "Other support",
 };
+const GOALS = new Set(Object.keys(GOAL_LABEL));
 
 function clientIp(req: NextRequest) {
   const forwarded = req.headers.get("x-forwarded-for");
@@ -101,7 +94,7 @@ export async function POST(req: NextRequest) {
     );
   }
   if (!GOALS.has(goal)) {
-    return NextResponse.json({ error: "Choose a goal." }, { status: 400 });
+    return NextResponse.json({ error: "Choose a support topic." }, { status: 400 });
   }
   if (!CONTACT_PREFS.has(contact)) {
     return NextResponse.json({ error: "Choose a contact preference." }, { status: 400 });
@@ -118,13 +111,13 @@ export async function POST(req: NextRequest) {
   });
 
   const lines = [
-    `<b>🩺 Consultation request</b>`,
+    `<b>Support request</b>`,
     "",
     `🕐 ${escapeHtml(time)} EST`,
     `👤 ${escapeHtml(name)}`,
     `✉️ ${escapeHtml(email)}`,
     `📞 ${escapeHtml(phone)}`,
-    `🎯 Goal: ${escapeHtml(GOAL_LABEL[goal] || goal)}`,
+    `Topic: ${escapeHtml(GOAL_LABEL[goal] || goal)}`,
     `💬 Prefer: ${escapeHtml(contact === "email" ? "Email" : "WhatsApp")}`,
   ];
   if (region) lines.push(`🌍 Shop region: ${escapeHtml(region)}`);

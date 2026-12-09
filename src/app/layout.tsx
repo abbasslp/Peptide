@@ -16,6 +16,7 @@ import {
   websiteJsonLd,
 } from "../lib/seo";
 import { RegionGate } from "../components/RegionGate";
+import { ACCESS_STORAGE_KEY } from "../lib/leads-ui";
 import { AgeTermsGate } from "../components/AgeTermsGate";
 import { EmailCaptureModal } from "../components/EmailCaptureModal";
 import { FooterEmailSignup } from "../components/FooterEmailSignup";
@@ -107,20 +108,23 @@ export default function RootLayout({
     <html lang="en-CA" data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: REGION_BOOT_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: `try{if(localStorage.getItem(${JSON.stringify(ACCESS_STORAGE_KEY)})==="1")document.documentElement.setAttribute("data-access-confirmed","")}catch{};if(["/legal/terms-conditions","/legal/privacy-policy"].includes(location.pathname.replace(/\\/$/,"")))document.documentElement.setAttribute("data-access-policy","")` }} />
         <link rel="stylesheet" href="/styles/ngpeptide.css?v=4" />
         <link rel="stylesheet" href="/styles/dispatch-whatsapp.css?v=2" />
         <link rel="stylesheet" href="/styles/pdp-drs.css?v=14" />
-        <link rel="stylesheet" href="/styles/web-match.css?v=100" />
+        <link rel="stylesheet" href="/styles/web-match.css?v=101" />
         <link rel="stylesheet" href="/styles/region.css?v=11" />
         <JsonLd data={[organizationJsonLd(), websiteJsonLd()]} />
       </head>
       <body>
-        {children}
-        <RegionGate />
         <AgeTermsGate />
-        <EmailCaptureModal />
-        <FooterEmailSignup />
-        <ConsultMount />
+        <div className="drs-age-gated-content">
+          {children}
+          <RegionGate />
+          <EmailCaptureModal />
+          <FooterEmailSignup />
+          <ConsultMount />
+        </div>
         <Analytics />
       </body>
     </html>

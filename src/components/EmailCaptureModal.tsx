@@ -42,8 +42,7 @@ export function EmailCaptureModal() {
     const tryOpen = () => {
       if (cancelled || openedRef.current) return;
       if (readEmailCaptureState()) return;
-      if (!hasAccessOk()) return;
-      if (document.documentElement.hasAttribute("data-access-open")) return;
+      if (!document.documentElement.hasAttribute("data-access-confirmed")) return;
       if (document.documentElement.hasAttribute("data-region-open")) return;
       openedRef.current = true;
       setOpen(true);
