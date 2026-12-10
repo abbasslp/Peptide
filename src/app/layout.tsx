@@ -28,11 +28,11 @@ const REGION_BOOT_SCRIPT = `try{var k=${JSON.stringify(REGION_KEY)};var r=localS
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${SITE_NAME} | Buy Peptides in Canada · CAD Pricing`,
+    default: `${SITE_NAME} | Buy Peptides in Toronto · CAD Pricing`,
     template: `%s | ${SITE_NAME}`,
   },
   description:
-    "Browse the DRS Peptide catalogue, with listed strengths, CAD pricing and ordering information.",
+    "Buy peptide pens in Toronto from DRS Peptide — CAD pricing, ready-to-use pens, and cool-packed local delivery.",
   keywords: SITE_KEYWORDS,
   applicationName: SITE_NAME,
   authors: [{ name: SITE_NAME, url: SITE_URL }],
@@ -57,9 +57,9 @@ export const metadata: Metadata = {
     locale: "en_CA",
     url: SITE_URL,
     siteName: SITE_NAME,
-    title: `${SITE_NAME} | Buy Peptides in Canada · CAD Pricing`,
+    title: `${SITE_NAME} | Buy Peptides in Toronto · CAD Pricing`,
     description:
-      "Peptide pens for Canada with published CAD prices and cool shipping.",
+      "Toronto peptide pens with published CAD prices and cool-packed local shipping.",
     images: [
       {
         url: DEFAULT_OG_IMAGE,
@@ -69,9 +69,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `${SITE_NAME} | Buy Peptides in Canada`,
+    title: `${SITE_NAME} | Buy Peptides in Toronto`,
     description:
-      "Browse DRS Peptide listings, CAD prices and ordering information.",
+      "Toronto peptide catalogue with CAD prices and cool-packed delivery.",
     images: [DEFAULT_OG_IMAGE],
   },
   robots: {
@@ -86,8 +86,10 @@ export const metadata: Metadata = {
     },
   },
   other: {
-    "geo.region": "CA",
-    "geo.placename": "Canada",
+    "geo.region": "CA-ON",
+    "geo.placename": "Toronto",
+    "geo.position": "43.6532;-79.3832",
+    ICBM: "43.6532, -79.3832",
     "og:locale:alternate": "en_ZA",
     "contact:email": CONTACT_EMAIL,
     "contact:phone_number": WHATSAPP_DISPLAY,
@@ -110,7 +112,7 @@ export default function RootLayout({
         <link rel="stylesheet" href="/styles/ngpeptide.css?v=4" />
         <link rel="stylesheet" href="/styles/dispatch-whatsapp.css?v=2" />
         <link rel="stylesheet" href="/styles/pdp-drs.css?v=15" />
-        <link rel="stylesheet" href="/styles/web-match.css?v=100" />
+        <link rel="stylesheet" href="/styles/web-match.css?v=102" />
         <link rel="stylesheet" href="/styles/region.css?v=11" />
         <JsonLd data={[organizationJsonLd(), websiteJsonLd()]} />
       </head>

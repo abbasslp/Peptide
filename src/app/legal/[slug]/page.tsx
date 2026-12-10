@@ -10,7 +10,7 @@ const LEGAL = {
   "terms-conditions": {
     title: "Terms & Conditions",
     description:
-      "Terms and conditions for ordering DRS Peptide products in Canada and South Africa.",
+      "Terms and conditions for ordering DRS Peptide products in Toronto and South Africa.",
   },
   "privacy-policy": {
     title: "Privacy Policy",
@@ -23,9 +23,9 @@ const LEGAL = {
       "DRS Peptide returns and refunds policy: all sales final, with limited remedies for damaged, defective, or incorrect items.",
   },
   "shipping-policy": {
-    title: "Shipping Policy | Canada Delivery",
+    title: "Shipping Policy | Toronto Delivery",
     description:
-      "Canadian and South African shipping details for DRS Peptide pens, including cool packing and processing times.",
+      "Toronto and South African shipping details for DRS Peptide pens, including cool packing and processing times.",
   },
   disclaimer: {
     title: "Medical Disclaimer",

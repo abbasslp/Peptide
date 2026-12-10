@@ -4,6 +4,15 @@ const nextConfig: NextConfig = {
   images: {
     unoptimized: true,
   },
+  async redirects() {
+    return [
+      {
+        source: "/shipping-canada",
+        destination: "/shipping-toronto",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {

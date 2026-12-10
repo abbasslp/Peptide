@@ -13,7 +13,7 @@ import {
 import { pickVideoSrc, type VideoSources } from "../lib/video";
 
 const OPTIONS: { region: Region; flag: string; note: string }[] = [
-  { region: "CA", flag: "/media/flags/ca.svg", note: "Prices in CAD" },
+  { region: "CA", flag: "/media/flags/ca.svg", note: "Toronto · prices in CAD" },
   { region: "ZA", flag: "/media/flags/za.svg", note: "Prices in ZAR (rand)" },
 ];
 
@@ -196,7 +196,7 @@ export function RegionGate() {
           Where are you ordering from?
         </h2>
         <p className="drs-region-gate__lede">
-          We deliver in Canada and South Africa. Prices are shown in your local currency.
+          Toronto-first delivery, plus South Africa. Prices are shown in your local currency.
         </p>
 
         <div className="drs-region-gate__options">

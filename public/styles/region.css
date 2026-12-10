@@ -1,4 +1,4 @@
-/* ——— Country picker (Canada / South Africa) ——— */
+/* ——— Country picker (Toronto / South Africa) ——— */
 
 /* Until a South African visitor's prices are rewritten, hide the CAD fallback. */
 html[data-region="ZA"] [data-cad]:not([data-price-region="ZA"]),

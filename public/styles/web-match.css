@@ -3002,7 +3002,7 @@ html[data-access-open] body {
   }
 }
 
-/* ——— Canada SEO guide blocks (home / PDP / shipping) ——— */
+/* ——— Toronto SEO guide blocks (home / PDP / shipping) ——— */
 .drs-seo-guide {
   padding: clamp(48px, 7vw, 84px) 0;
   background: var(--color-ng-ground, #f4f7fa);
@@ -3149,5 +3149,135 @@ html[data-access-open] body {
 @media (max-width: 860px) {
   .drs-seo-guide__grid {
     grid-template-columns: 1fr;
+  }
+}
+
+/* ── About page: story video + copy refinements ── */
+.about-page-module__gJHRhq__hero h1 {
+  max-width: 13em;
+}
+
+.about-page-module__gJHRhq__heroTextSecondary {
+  margin-top: 14px !important;
+}
+
+.about-page-module__gJHRhq__founderBand {
+  border-top: 1px solid var(--color-ng-rule, #d7e0ea);
+}
+
+.drs-about-video {
+  position: relative;
+  padding: clamp(48px, 6vw, 88px) 0;
+  overflow: hidden;
+  color: var(--color-ng-navy, #16324f);
+  background:
+    radial-gradient(58% 70% at 88% 18%, color-mix(in srgb, var(--drs-pen-light, #78aee4) 28%, transparent), transparent 70%),
+    radial-gradient(46% 55% at 8% 88%, color-mix(in srgb, var(--drs-pen-navy, #1e4878) 10%, transparent), transparent 72%),
+    linear-gradient(180deg, var(--color-ng-ground, #f4f7fa) 0%, #fff 100%);
+}
+
+.drs-about-video__shell {
+  position: relative;
+  z-index: 1;
+}
+
+.drs-about-video__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(260px, 380px);
+  align-items: center;
+  gap: clamp(32px, 5vw, 72px);
+}
+
+.drs-about-video__copy {
+  max-width: 520px;
+}
+
+.drs-about-video__copy h2 {
+  margin: 0;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+  font-size: clamp(32px, 3.2vw, 46px);
+  font-weight: 750;
+  line-height: 1.08;
+  color: var(--color-ng-navy, #16324f);
+}
+
+.drs-about-video__copy > p:last-child {
+  margin: 18px 0 0;
+  max-width: 42ch;
+  color: var(--color-ng-ink-soft, #5b6b7c);
+  font-size: clamp(15px, 1.15vw, 17px);
+  line-height: 1.7;
+}
+
+.drs-about-video__frame {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  justify-self: end;
+  width: min(100%, 380px);
+}
+
+.drs-about-video__player {
+  display: block;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  height: auto;
+  object-fit: cover;
+  border: 1px solid color-mix(in srgb, var(--color-ng-rule, #d7e0ea) 80%, transparent);
+  border-radius: clamp(22px, 2.8vw, 34px);
+  background: #0f1c28;
+  box-shadow:
+    0 1px 0 color-mix(in srgb, #fff 55%, transparent) inset,
+    0 30px 70px -30px color-mix(in srgb, #1d3347 58%, transparent);
+}
+
+.drs-about-video__cap {
+  margin: 0;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-ng-ink-soft, #5b6b7c);
+}
+
+@media (max-width: 980px) {
+  .drs-about-video__layout {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .drs-about-video__frame {
+    justify-self: center;
+    width: min(100%, 340px);
+  }
+
+  .drs-about-video__copy {
+    max-width: none;
+    text-align: center;
+  }
+
+  .drs-about-video__copy > p:last-child {
+    margin-inline: auto;
+  }
+}
+
+@media (max-width: 640px) {
+  .about-page-module__gJHRhq__hero h1 {
+    max-width: none;
+  }
+
+  .drs-about-video {
+    padding: 48px 0;
+  }
+
+  .drs-about-video__copy h2 {
+    font-size: clamp(29px, 8.2vw, 34px);
+  }
+
+  .drs-about-video__frame {
+    width: min(100%, 300px);
   }
 }

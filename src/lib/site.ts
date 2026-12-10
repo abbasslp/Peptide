@@ -40,7 +40,7 @@ export const REGIONS: Record<
   Region,
   { country: string; currency: string; symbol: string; decimals: number }
 > = {
-  CA: { country: "Canada", currency: "CAD", symbol: "$", decimals: 2 },
+  CA: { country: "Toronto", currency: "CAD", symbol: "$", decimals: 2 },
   ZA: { country: "South Africa", currency: "ZAR", symbol: "R", decimals: 0 },
 };
 

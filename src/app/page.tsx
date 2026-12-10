@@ -11,9 +11,9 @@ import {
 } from "../lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Buy Peptides in Canada | CAD Prices & Cool Shipping",
+  title: "Buy Peptides in Toronto | CAD Prices & Cool Shipping",
   description:
-    "Buy peptide pens in Canada from DRS Peptide — published CAD prices, ready-to-use pens, cool-packed FedEx shipping, and order confirmation by email.",
+    "Buy peptide pens in Toronto from DRS Peptide — Toronto-first catalogue, published CAD prices, ready-to-use pens, cool-packed FedEx shipping across the GTA, and order confirmation by email.",
   path: "/",
   keywords: SITE_KEYWORDS,
   image: "/media/hero-v2.webp",

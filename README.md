@@ -1,6 +1,6 @@
 # Dr Peptide (ngpeptide-next)
 
-Next.js storefront for **Dr Peptide** — peptides in Canada, priced in CAD, checkout on WhatsApp.
+Next.js storefront for **Dr Peptide** — peptides in Toronto, priced in CAD, checkout on WhatsApp.
 
 ## Run
 

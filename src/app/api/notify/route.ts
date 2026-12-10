@@ -28,7 +28,7 @@ const EVENT_LABEL: Record<NotifyEvent, string> = {
 };
 
 const REGION_LABEL: Record<string, string> = {
-  CA: "Canada",
+  CA: "Toronto",
   ZA: "South Africa",
 };
 

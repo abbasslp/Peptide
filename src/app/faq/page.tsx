@@ -5,13 +5,13 @@ import { getPageHtml } from "../../lib/content";
 import { HOME_FAQS, buildPageMetadata, faqJsonLd } from "../../lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "FAQ | Ordering Peptides in Canada",
+  title: "FAQ | Ordering Peptides in Toronto",
   description:
-    "Answers about Canadian shipping, CAD pricing, cold packing, and storage for DRS Peptide pens.",
+    "Toronto FAQ: cool-packed shipping across the GTA, CAD pricing, cold packing, and storage for DRS Peptide pens.",
   path: "/faq",
   keywords: [
-    "peptide faq canada",
-    "peptide shipping canada",
+    "peptide faq toronto",
+    "peptide shipping toronto",
   ],
 });
 

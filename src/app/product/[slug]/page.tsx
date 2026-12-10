@@ -30,10 +30,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 
   return buildPageMetadata({
-    title: seo?.title || `Buy ${product.name} in Canada`,
+    title: seo?.title || `Buy ${product.name} in Toronto`,
     description:
       seo?.description ||
-      `${product.description} Available in Canada with CAD pricing from DRS Peptide.`,
+      `${product.description} Available in Toronto with CAD pricing from DRS Peptide.`,
     path: `/product/${slug}`,
     keywords: seo?.keywords,
     image: product.labelImage || product.image,
