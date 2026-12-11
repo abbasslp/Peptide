@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 CONTENT = ROOT / "src" / "content"
 PRODUCTS_DIR = CONTENT / "products"
 CATALOG = json.loads((ROOT / "src" / "data" / "catalog.json").read_text())
+PRODUCT_COA = json.loads((ROOT / "src" / "data" / "product-coa.json").read_text())
 
 FAMILY_LABELS = {
     "weight": "Retatrutide, AOD 9604 & Tesamorelin",
@@ -64,6 +65,15 @@ ICON_SNOW = (
     '<path d="m4 8 4 4-4 4"></path><path d="m16 4-4 4-4-4"></path><path d="m8 20 4-4 4 4"></path>'
 )
 ICON_CHAT = '<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path>'
+ICON_FILE = (
+    '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path>'
+    '<path d="M14 2v4a2 2 0 0 0 2 2h4"></path>'
+    '<path d="M10 9H8"></path><path d="M16 13H8"></path><path d="M16 17H8"></path>'
+)
+ICON_EXT = (
+    '<path d="M15 3h6v6"></path><path d="M10 14 21 3"></path>'
+    '<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>'
+)
 ICON_TRUCK = (
     '<path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"></path><path d="M15 18H9"></path>'
     '<path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"></path>'
@@ -163,6 +173,62 @@ def strength_field(product: dict) -> str:
             <div class="drs-buy__label" id="drs-strength-label"><span>Strength</span><span class="drs-buy__chosen" data-drs-selected-strength>{esc(strength_label(first["name"]))}</span></div>
             <div class="drs-buy__options" role="radiogroup" aria-labelledby="drs-strength-label" style="--drs-cols:{len(offers)}">{options}</div>
           </div>'''
+
+
+def coa_assure_html(slug: str) -> str:
+    reports = PRODUCT_COA.get(slug) or []
+    if not reports:
+        return ""
+    if len(reports) == 1:
+        r = reports[0]
+        purity = f" · {esc(r['purity'])} purity" if r.get("purity") else ""
+        body = (
+            f'<a class="drs-pdp-coa-inline" href="{esc(r["href"])}" target="_blank" rel="noopener noreferrer">'
+            f"View HPLC-MS report (PDF)</a>{purity}"
+        )
+    else:
+        body = " · ".join(
+            f'<a class="drs-pdp-coa-inline" href="{esc(r["href"])}" target="_blank" rel="noopener noreferrer">'
+            f'{esc(r["label"])}</a>'
+            for r in reports
+        )
+    return (
+        f"<li>{icon(ICON_FILE)}"
+        f"<span><strong>Third-party lab report</strong>{body}</span></li>"
+    )
+
+
+def coa_section_html(slug: str) -> str:
+    reports = PRODUCT_COA.get(slug) or []
+    if not reports:
+        return ""
+    items: list[str] = []
+    for r in reports:
+        meta_bits = []
+        if r.get("purity"):
+            meta_bits.append(f'{r["purity"]} purity')
+        if r.get("date"):
+            meta_bits.append(r["date"])
+        meta_html = (
+            f'<span class="drs-pdp-coa__meta">{esc(" · ".join(meta_bits))}</span>'
+            if meta_bits
+            else ""
+        )
+        items.append(
+            f'<a class="drs-pdp-coa__link" href="{esc(r["href"])}" target="_blank" rel="noopener noreferrer">'
+            f'<span class="drs-pdp-coa__copy"><strong>{esc(r["label"])}</strong>{meta_html}'
+            f'<span class="drs-pdp-coa__hint">HPLC-MS test report · PDF</span></span>'
+            f"{icon(ICON_EXT, 16, 2)}</a>"
+        )
+    return f'''<aside class="drs-pdp-coa" aria-labelledby="pdp-coa-title">
+      <div class="drs-pdp-coa__head">
+        <span class="drs-pdp-kicker">Quality</span>
+        <h3 id="pdp-coa-title">Lab test report</h3>
+        <p>Independent HPLC-MS analysis for this listing. Open the PDF for the full chromatogram and mass spectrum.</p>
+      </div>
+      <div class="drs-pdp-coa__list">{"".join(items)}</div>
+    </aside>
+    '''
 
 
 def composition_html(slug: str) -> str:
@@ -284,6 +350,7 @@ def build_main(product: dict) -> str:
           <li>{icon(ICON_SNOW)}<span><strong>Ships cool, keep refrigerated</strong>Store at 2–8 °C. Do not freeze.</span></li>
           <li>{icon(ICON_TRUCK)}<span><strong>Delivery in Canada &amp; South Africa</strong>Tracking sent in your WhatsApp chat.</span></li>
           <li>{icon(ICON_SHIELD)}<span><strong>Medical questions</strong>Speak with a licensed healthcare professional.</span></li>
+          {coa_assure_html(slug)}
         </ul>
         <a class="drs-pdp-ask" href="{ask}" target="_blank" rel="noopener noreferrer">{icon(ICON_CHAT, 16)}<span>Have a question? Ask us on WhatsApp</span></a>
       </div>
@@ -304,6 +371,7 @@ def build_main(product: dict) -> str:
         <div><dt>Label</dt><dd>Check the product name and expiry on the label.</dd></div>
       </dl>
     </div>
+    {coa_section_html(slug)}
     <div class="drs-pdp-kit">
       <div class="drs-pdp-kit__media"><img alt="DRS Peptide travel case, pen needles and pen laid out" loading="lazy" decoding="async" src="/assets/products/kit/kit-components.webp"/></div>
       <div class="drs-pdp-kit__copy">

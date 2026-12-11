@@ -1,0 +1,81 @@
+{
+  "retatrutide": [
+    {
+      "code": "RT20",
+      "label": "Retatrutide 20 mg",
+      "href": "/media/coa/retatrutide-20mg.pdf",
+      "purity": "99.9%",
+      "date": "2026-07-29"
+    },
+    {
+      "code": "RT40",
+      "label": "Retatrutide 40 mg",
+      "href": "/media/coa/retatrutide-40mg.pdf",
+      "purity": "99.9%",
+      "date": "2026-07-29"
+    }
+  ],
+  "aod-9604": [
+    {
+      "code": "AOD9604",
+      "label": "AOD 9604",
+      "href": "/media/coa/aod-9604.pdf",
+      "purity": "97.21%",
+      "date": "2026-07-29"
+    }
+  ],
+  "tesamorelin": [
+    {
+      "code": "TSM10",
+      "label": "Tesamorelin",
+      "href": "/media/coa/tesamorelin.pdf",
+      "purity": "99.11%",
+      "date": "2026-07-29"
+    }
+  ],
+  "mots-c": [
+    {
+      "code": "MS10",
+      "label": "MOTS-C",
+      "href": "/media/coa/mots-c.pdf",
+      "purity": "99.92%",
+      "date": "2026-07-29"
+    }
+  ],
+  "nad-plus": [
+    {
+      "code": "NAD1000",
+      "label": "NAD+ 1000 mg",
+      "href": "/media/coa/nad-plus.pdf",
+      "purity": "99.9%",
+      "date": "2026-07-29"
+    }
+  ],
+  "cjc-ipamorelin": [
+    {
+      "code": "CP10",
+      "label": "CJC-1295 & Ipamorelin",
+      "href": "/media/coa/cjc-ipamorelin.pdf",
+      "purity": null,
+      "date": "2026-07-29"
+    }
+  ],
+  "glow": [
+    {
+      "code": "GLOW70",
+      "label": "GLOW (GHK-Cu · TB4 · BPC-157)",
+      "href": "/media/coa/glow.pdf",
+      "purity": null,
+      "date": "2026-07-29"
+    }
+  ],
+  "ghk-cu": [
+    {
+      "code": "GHK-Cu",
+      "label": "GHK-Cu",
+      "href": "/media/coa/ghk-cu.pdf",
+      "purity": "99.9%",
+      "date": "2026-07-29"
+    }
+  ]
+}
