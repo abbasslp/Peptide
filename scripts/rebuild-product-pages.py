@@ -175,27 +175,48 @@ def strength_field(product: dict) -> str:
           </div>'''
 
 
-def coa_assure_html(slug: str) -> str:
+def coa_purity_line(reports: list[dict]) -> str:
+    purities = [r["purity"] for r in reports if r.get("purity")]
+    if not purities:
+        return "Independent HPLC-MS report"
+    if len(set(purities)) == 1:
+        return f"{purities[0]} purity · independent HPLC-MS"
+    return "Batch purity on report · independent HPLC-MS"
+
+
+def coa_hero_html(slug: str) -> str:
     reports = PRODUCT_COA.get(slug) or []
     if not reports:
         return ""
     if len(reports) == 1:
         r = reports[0]
-        purity = f" · {esc(r['purity'])} purity" if r.get("purity") else ""
-        body = (
-            f'<a class="drs-pdp-coa-inline" href="{esc(r["href"])}" target="_blank" rel="noopener noreferrer">'
-            f"View HPLC-MS report (PDF)</a>{purity}"
+        actions = (
+            f'<a class="drs-pdp-lab__btn" href="{esc(r["href"])}" target="_blank" rel="noopener noreferrer">'
+            f"<span>View lab report</span>{icon(ICON_EXT, 16, 2.2)}</a>"
         )
     else:
-        body = " · ".join(
-            f'<a class="drs-pdp-coa-inline" href="{esc(r["href"])}" target="_blank" rel="noopener noreferrer">'
-            f'{esc(r["label"])}</a>'
-            for r in reports
-        )
-    return (
-        f"<li>{icon(ICON_FILE)}"
-        f"<span><strong>Third-party lab report</strong>{body}</span></li>"
-    )
+        buttons = []
+        for r in reports:
+            short = r["label"]
+            m = re.search(r"(\d+\s*mg)", r["label"], flags=re.I)
+            if m:
+                short = f"{m.group(1)} report"
+            buttons.append(
+                f'<a class="drs-pdp-lab__btn" href="{esc(r["href"])}" target="_blank" rel="noopener noreferrer">'
+                f"<span>{esc(short)}</span>{icon(ICON_EXT, 16, 2.2)}</a>"
+            )
+        actions = f'<div class="drs-pdp-lab__actions">{"".join(buttons)}</div>'
+    return f'''<div class="drs-pdp-lab" aria-label="Third-party lab test report">
+          <div class="drs-pdp-lab__copy">
+            {icon(ICON_FILE)}
+            <div>
+              <strong>Lab tested</strong>
+              <span>{esc(coa_purity_line(reports))}</span>
+            </div>
+          </div>
+          {actions}
+        </div>
+'''
 
 
 def coa_section_html(slug: str) -> str:
@@ -326,6 +347,7 @@ def build_main(product: dict) -> str:
         <h1 class="drs-pdp-title">{name}</h1>
         <p class="drs-pdp-summary">{esc(product["description"])}</p>
         {composition_html(slug)}
+        {coa_hero_html(slug)}
         <div class="drs-buy" data-drs-buy data-slug="{slug}">
           <div class="drs-buy__price">
             <strong data-drs-unit-price {cad_attr(price)}>{money(price)}</strong><span class="drs-buy__currency" data-currency-code>CAD</span>
@@ -350,7 +372,6 @@ def build_main(product: dict) -> str:
           <li>{icon(ICON_SNOW)}<span><strong>Ships cool, keep refrigerated</strong>Store at 2–8 °C. Do not freeze.</span></li>
           <li>{icon(ICON_TRUCK)}<span><strong>Delivery in Canada &amp; South Africa</strong>Tracking sent in your WhatsApp chat.</span></li>
           <li>{icon(ICON_SHIELD)}<span><strong>Medical questions</strong>Speak with a licensed healthcare professional.</span></li>
-          {coa_assure_html(slug)}
         </ul>
         <a class="drs-pdp-ask" href="{ask}" target="_blank" rel="noopener noreferrer">{icon(ICON_CHAT, 16)}<span>Have a question? Ask us on WhatsApp</span></a>
       </div>
